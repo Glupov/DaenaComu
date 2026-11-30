@@ -13,5 +13,6 @@ public record RegistroCompletoRequest(
         LocalDate nascimento,
         String foto,
         String bio,
-        String capaUrl
+        String capaUrl,
+        EnderecoRequest endereco
         ){}
