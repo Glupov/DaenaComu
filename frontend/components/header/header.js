@@ -1,14 +1,13 @@
 class DaenaHeader extends HTMLElement {
   connectedCallback() {
+    // Detecta automaticamente se a página atual está dentro de /pages/
+    const base = window.location.pathname.includes("/pages/") ? "../" : "";
+
     this.innerHTML = `
-
-    <link rel="stylesheet" href="header.css" />
-
-
       <header class="cabecalho">
-        <a href="index.html" class="logo">
+        <a href="${base}index.html" class="logo">
           <img
-            src="img/LOGO DESKTOP.svg"
+            src="${base}img/LOGO DESKTOP.svg"
             alt="Ícone DaenaComu"
             class="logo-img"
           />
@@ -16,11 +15,11 @@ class DaenaHeader extends HTMLElement {
         </a>
 
         <nav>
-          <a class="link" href="cursos.html">CURSOS</a>
-          <a class="link" href="comunidade.html">COMUNIDADE</a>
-          <a class="link" href="apoiar.html">COMO APOIAR</a>
-          <a class="link" href="sobreNos.html">SOBRE NÓS</a>
-          <a class="botao" href="login.html" id="login">LOGIN</a>
+          <a class="link" href="${base}pages/cursos.html">CURSOS</a>
+          <a class="link" href="${base}pages/comunidade.html">COMUNIDADE</a>
+          <a class="link" href="${base}pages/apoiar.html">COMO APOIAR</a>
+          <a class="link" href="${base}index.html#section6">SOBRE NÓS</a>
+          <a class="botao" href="${base}pages/login.html" id="login">LOGIN</a>
         </nav>
       </header>
       <div class="faixa-azul"></div>

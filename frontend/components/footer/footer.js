@@ -1,13 +1,14 @@
 class DaenaFooter extends HTMLElement {
   connectedCallback() {
-    this.innerHTML = `
+    const base = window.location.pathname.includes("/pages/") ? "../" : "";
 
-      <link rel="stylesheet" href="footer.css" />
+    this.innerHTML = `
+      <link rel="stylesheet" href="${base}components/footer/footer.css" />
 
       <footer class="rodape">
         <div class="rodape-topo">
           <div class="rodape-marca">
-            <a href="index.html" class="logo-rodape">DaenaComu</a>
+            <a href="${base}index.html" class="logo-rodape">DaenaComu</a>
             <p>
               Oportunidades que conectam você ao futuro. Encontre cursos
               gratuitos, descubra novas profissões e compartilhe oportunidades.
@@ -15,11 +16,10 @@ class DaenaFooter extends HTMLElement {
           </div>
 
           <ul class="rodape-links">
-            <li><a href="sobreNos.html">Sobre nós</a></li>
-            <li><a href="cursos.html">Catálogo de cursos</a></li>
-            <li><a href="comunidade.html">Comunidade</a></li>
-            <li><a href="testeVocacional.html">Teste vocacional</a></li>
-            <li><a href="apoiar.html">Como apoiar</a></li>
+            <li><a href="${base}index.html#section6">Sobre nós</a></li>
+            <li><a href="${base}pages/cursos.html">Catálogo de cursos</a></li>
+            <li><a href="${base}pages/comunidade.html">Comunidade</a></li>
+            <li><a href="${base}pages/apoiar.html">Como apoiar</a></li>
           </ul>
 
           <div class="rodape-contato">
@@ -28,13 +28,13 @@ class DaenaFooter extends HTMLElement {
             </a>
             <div class="redes-sociais">
               <a href="#" aria-label="Instagram">
-                <img src="img/instagram.svg" alt="Instagram" />
+                <img src="${base}img/Instagram.svg" alt="Instagram" />
               </a>
               <a href="#" aria-label="YouTube">
-                <img src="img/youtube.svg" alt="YouTube" />
+                <img src="${base}img/YouTube.svg" alt="YouTube" />
               </a>
               <a href="#" aria-label="TikTok">
-                <img src="img/tiktok.svg" alt="TikTok" />
+                <img src="${base}img/TikTok.svg" alt="TikTok" />
               </a>
             </div>
           </div>
@@ -43,9 +43,9 @@ class DaenaFooter extends HTMLElement {
         <div class="rodape-base">
           <p class="copyright">© 2026 DaenaComu. Todos os direitos reservados.</p>
           <div class="links-legais">
-            <a href="privacidade.html">Privacidade</a>
-            <a href="termos.html">Termos de uso</a>
-            <a href="acessibilidade.html">Acessibilidade</a>
+            <a href="${base}pages/privacidade.html">Privacidade</a>
+            <a href="${base}pages/termos.html">Termos de uso</a>
+            <a href="${base}pages/acessibilidade.html">Acessibilidade</a>
           </div>
         </div>
       </footer>
