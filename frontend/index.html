@@ -5,19 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DaenaComu - Plataforma de Educação</title>
 
-    <!-- Fontes e Ícones -->
+    <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <script src="https://unpkg.com"></script>
 
-    <!-- CSS -->
-
+    <!-- CSS Global + Home -->
     <link rel="stylesheet" href="css/global.css" />
-
     <link rel="stylesheet" href="css/home.css" />
   </head>
 
@@ -26,9 +24,385 @@
       <!-- Cabeçalho + Faixa Azul -->
       <daena-header></daena-header>
 
-      <!-- Conteúdo exclusivo de cada página -->
+      <!-- Conteúdo exclusivo da página inicial -->
       <main class="conteudo">
-        <section class="bloco1"></section>
+        <!-- SECTION 1 -->
+        <section id="section1" class="bloco1">
+          <div class="bloco1-texto">
+            <h1>Aprenda. Evolua.<br />Construa seu<br />futuro.</h1>
+            <p>
+              Cursos <span class="destaque">gratuitos</span> de grandes
+              instituições e uma <span class="destaque">comunidade</span> para
+              aprender com você.<br />
+              <span class="destaque">Tudo em um só lugar!</span>
+            </p>
+            <a href="pages/cursos.html" class="botao-primario">Ver cursos</a>
+            <a href="pages/comunidade.html" class="botao-secundario"
+              >Entrar na comunidade</a
+            >
+          </div>
+
+          <img
+            src="img/LOGO.svg"
+            alt="Árvore digital DaenaComu"
+            class="arvore"
+          />
+        </section>
+
+        <!-- SECTION 2 -->
+        <section id="section2" class="bloco2">
+          <div class="bloco2-texto">
+            <h2>Educação que se constrói em grupo.</h2>
+            <p>
+              A DaenaComu nasceu para
+              <span class="destaque"
+                >democratizar o acesso ao conhecimento</span
+              >
+              e impulsionar o futuro de jovens e entusiastas por meio da
+              educação colaborativa.
+              <br />
+              <br />
+              Aqui você descobre <span class="destaque">cursos gratuitos</span>
+              em diferentes formatos e aprende junto com a
+              <span class="destaque">comunidade</span>: compartilhando ideias e
+              trocando experiências.
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section id="section3" class="bloco3">
+          <h2>Principais cursos</h2>
+          <p class="subtitulo">
+            Selecionados para impulsionar o seu aprendizado.
+          </p>
+          <a href="pages/cursos.html" class="botao-primario"
+            >Ver todos os cursos</a
+          >
+
+          <article class="bloco3-texto">
+            <img src="img/LOGO bradesco.svg" alt="Logo Fundação Bradesco" />
+            <h3>Fundação Bradesco</h3>
+            <p class="curso-titulo">Introdução à Administração</p>
+            <p class="curso-desc">
+              Entenda como as organizações funcionam e dê seus primeiros passos
+              na área.
+            </p>
+            <a href="pages/cursos.html">Acessar mais informações</a>
+          </article>
+
+          <article class="bloco3-texto">
+            <img src="img/fundaçao itau.svg" alt="Logo Fundação Itaú" />
+            <h3>Fundação Itaú</h3>
+            <p class="curso-titulo">Inteligência Artificial para Educadores</p>
+            <p class="curso-desc">
+              Ampliar o repertório de professores sobre as potencialidades do
+              bom uso da IA.
+            </p>
+            <a href="pages/cursos.html">Acessar mais informações</a>
+          </article>
+
+          <article class="bloco3-texto">
+            <img src="img/LOGO sebrae.svg" alt="Logo Sebrae" />
+            <h3>Sebrae</h3>
+            <p class="curso-titulo">Marketing digital e redes sociais</p>
+            <p class="curso-desc">
+              Estratégias de marketing digital para você dar os primeiros passos
+              nas redes sociais.
+            </p>
+            <a href="pages/cursos.html">Acessar mais informações</a>
+          </article>
+
+          <article class="bloco3-texto">
+            <img
+              src="img/LOGO santander.svg"
+              alt="Logo Santander Open Academy"
+            />
+            <h3>Santander Open Academy</h3>
+            <p class="curso-titulo">Excel – do básico ao intermediário</p>
+            <p class="curso-desc">
+              Aprender as principais fórmulas e funções para realizar cálculos
+              de forma ágil.
+            </p>
+            <a href="pages/cursos.html">Acessar mais informações</a>
+          </article>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section id="section4" class="bloco4">
+          <p class="faixa-topo">Tudo reunido em um só catálogo</p>
+
+          <h2>Por que buscar na DaenaComu?</h2>
+          <p class="subtitulo">
+            Compartilhe experiências, recomende cursos e tire dúvidas.
+          </p>
+
+          <article class="beneficio">
+            <img src="img/check.svg" alt="" />
+            <h3>Cursos de instituições reconhecidas</h3>
+            <p>Conteúdos de diferentes instituições num só lugar.</p>
+          </article>
+
+          <article class="beneficio">
+            <img src="img/check.svg" alt="" />
+            <h3>Teste vocacional</h3>
+            <p>Descubra áreas/cursos que combinam com você.</p>
+          </article>
+
+          <article class="beneficio">
+            <img src="img/check.svg" alt="" />
+            <h3>Comunidade</h3>
+            <p>Compartilhe experiências, recomende cursos e tire dúvidas.</p>
+          </article>
+
+          <article class="beneficio">
+            <img src="img/check.svg" alt="" />
+            <h3>100% Gratuito</h3>
+            <p>
+              Esqueça mensalidades ou taxas escondidas. Todos os cursos listados
+              são totalmente gratuitos.
+            </p>
+          </article>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section id="section5" class="bloco5">
+          <img
+            src="img/Layer_2.svg"
+            alt="Pessoas conversando em videochamada na comunidade"
+            class="bloco5-img"
+          />
+
+          <article class="bloco5-card">
+            <h2>Aprenda junto<br />com outras<br />pessoas!</h2>
+            <p>Compartilhe experiências, recomende cursos e tire dúvidas.</p>
+            <a href="pages/comunidade.html" class="botao-primario"
+              >Acessar comunidade</a
+            >
+          </article>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section id="section6" class="bloco6">
+          <h2>Nossa cultura</h2>
+          <p class="subtitulo">
+            Conheça os princípios que orientam nossa plataforma.
+          </p>
+
+          <article class="card-cultura">
+            <img src="img/icone-missao.svg" alt="" />
+            <div>
+              <h3>Nossa missão</h3>
+              <p>
+                Democratizar o acesso à educação e conectar jovens a
+                oportunidades.
+              </p>
+            </div>
+          </article>
+
+          <article class="card-cultura">
+            <img src="img/icone-visao.svg" alt="" />
+            <div>
+              <h3>Nossa visão</h3>
+              <p>
+                Ser referência na conexão entre jovens e oportunidades
+                educacionais.
+              </p>
+            </div>
+          </article>
+
+          <article class="card-valores">
+            <h3>Nossos valores</h3>
+            <div class="valores-lista">
+              <div>
+                <img src="img/val-educacao.svg" alt="" />
+                <span>Educação</span>
+              </div>
+              <div>
+                <img src="img/val-inclusao.svg" alt="" />
+                <span>Inclusão</span>
+              </div>
+              <div>
+                <img src="img/val-acessibilidade.svg" alt="" />
+                <span>Acessibilidade</span>
+              </div>
+              <div>
+                <img src="img/val-colaboracao.svg" alt="" />
+                <span>Colaboração</span>
+              </div>
+              <div>
+                <img src="img/val-inovacao.svg" alt="" />
+                <span>Inovação</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section id="section7" class="bloco7">
+          <p class="faixa-base">
+            Quer fazer parte dessa causa?<br />Veja como apoiar.
+          </p>
+
+          <h2>Como apoiar?</h2>
+          <p class="subtitulo">
+            A DaenaComu é gratuita e continua assim com a ajuda de quem acredita
+            em educação para todos.
+          </p>
+
+          <div class="bloco7-conteudo">
+            <article class="card-apoio card-doar">
+              <h3>Doar</h3>
+              <span class="apoio-tag">Quando quiser</span>
+              <p>
+                Qualquer valor faz diferença. Doe quando puder e ajude mais
+                pessoas a encontrar cursos gratuitos e a aprender em comunidade.
+              </p>
+              <a href="pages/apoiar.html" class="botao-secundario"
+                >Doar agora</a
+              >
+            </article>
+
+            <article class="card-apoio card-financiar">
+              <h3>Financiar/Patrocinar</h3>
+              <span class="apoio-tag destaque">Apoio Mensal/Patrocínio</span>
+              <p>
+                Com contribuições mensais ou patrocínio institucional, você
+                mantém a plataforma gratuita e financia novas ferramentas.
+              </p>
+              <a href="pages/apoiar.html" class="botao-primario"
+                >Quero ser apoiador</a
+              >
+            </article>
+
+            <img
+              src="img/cofrinho.svg"
+              alt="Cofrinho de apoio DaenaComu"
+              class="cofrinho-img"
+            />
+          </div>
+        </section>
+
+        <!-- SECTION 8 -->
+        <section id="section8" class="bloco8">
+          <h2>Perguntas frequentes</h2>
+          <p class="subtitulo">
+            Tudo o que você precisa saber para dar o primeiro passo.
+          </p>
+
+          <div class="faq-lista">
+            <details>
+              <summary>Os cursos são realmente gratuitos?</summary>
+              <p>
+                Sim! Todos os cursos reunidos no catálogo da DaenaComu são 100%
+                gratuitos e oferecidos por instituições parceiras e
+                reconhecidas.
+              </p>
+            </details>
+
+            <details>
+              <summary>Quem oferece os cursos?</summary>
+              <p>
+                Instituições renomadas como Fundação Bradesco, Sebrae, Fundação
+                Itaú, Santander Open Academy e outras plataformas educacionais.
+              </p>
+            </details>
+
+            <details>
+              <summary>Como funciona a comunidade?</summary>
+              <p>
+                É um espaço colaborativo onde você pode tirar dúvidas,
+                compartilhar resumos, recomendar cursos e trocar experiências
+                com outros estudantes.
+              </p>
+            </details>
+
+            <details>
+              <summary>Posso avaliar um curso que fiz?</summary>
+              <p>
+                Sim! Você pode deixar sua opinião e nota nos cursos que já
+                concluiu para ajudar outros membros a escolherem.
+              </p>
+            </details>
+
+            <details>
+              <summary>Preciso fazer cadastro para acessar os cursos?</summary>
+              <p>
+                Você pode explorar o catálogo livremente, mas criar sua conta
+                gratuita libera o acesso completo à comunidade e ao teste
+                vocacional.
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <section id="section9" class="bloco9">
+          <!-- Coluna da Esquerda -->
+          <div class="bloco9-info">
+            <span class="contato-tag">Fale com a gente</span>
+            <h2>Contato</h2>
+            <p>
+              Tem alguma dúvida, sugestão ou quer saber mais sobre a nossa
+              plataforma?<br />
+              <strong>Estamos aqui para ajudar!</strong>
+            </p>
+
+            <h3>Outras formas de contato</h3>
+            <div class="contato-cards">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                class="card-contato"
+              >
+                <img src="img/instagram2.svg" alt="Ícone Instagram" />
+                <strong>Instagram</strong>
+                <span>@daenacomu</span>
+              </a>
+
+              <a href="mailto:contato@daenacomu.com.br" class="card-contato">
+                <img src="img/email.svg" alt="Ícone E-mail" />
+                <strong>E-mail</strong>
+                <span>contato@daenacomu.com.br</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Coluna da Direita: Formulário -->
+          <form class="bloco9-form">
+            <h3>Ou envie uma mensagem</h3>
+
+            <input type="text" placeholder="Nome completo" required />
+            <input type="email" placeholder="Seu e-mail" required />
+
+            <select required>
+              <option value="" disabled selected>Assunto</option>
+              <option value="duvida">Dúvida sobre cursos</option>
+              <option value="sugestao">Sugestão ou melhoria</option>
+              <option value="parceria">Parceria / Apoio</option>
+              <option value="outro">Outro assunto</option>
+            </select>
+
+            <textarea
+              rows="5"
+              placeholder="Sua mensagem..."
+              required
+            ></textarea>
+
+            <button type="submit" class="botao-primario">
+              Enviar uma mensagem
+            </button>
+          </form>
+        </section>
+
+        <section id="section10" class="bloco10">
+          <h2>Pronto pra começar?</h2>
+          <p class="subtitulo">
+            Crie sua conta gratuita, escolha um curso e entre na conversa.
+          </p>
+          <a href="pages/cadastro.html" class="botao-primario"
+            >Criar uma conta</a
+          >
+        </section>
       </main>
 
       <!-- Rodapé -->
@@ -36,7 +410,6 @@
     </div>
 
     <!-- Script dos Web Components -->
-
     <script src="components/header/header.js"></script>
     <script src="components/footer/footer.js"></script>
   </body>
