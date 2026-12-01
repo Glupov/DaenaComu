@@ -30,5 +30,9 @@ public class CidadeService {
         List<CidadeModel> cidades = cidadeRepository.findAll();
         return cidadeMapper.toCidadeListResponse(cidades);
     }
+    public List<CidadeResponse> getCidadesPorEstado(Integer estadoId) {
+        List<CidadeModel> cidades = cidadeRepository.findByEstadoId(estadoId);
+        return cidadeMapper.toCidadeListResponse(cidades);
+    }
 
 }
