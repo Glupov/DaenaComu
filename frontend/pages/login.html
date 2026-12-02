@@ -53,7 +53,7 @@
                 <input type="checkbox" id="manterConexao" name="manterConectado" />
                 <label for="manterConexao">Manter conectado</label>
               </div>
-              <a href="#">Esqueci minha senha</a>
+              <a href="#" id="linkEsqueciSenha">Esqueci minha senha</a>
             </div>
             <button type="submit" class="btn-submit">Entrar</button>
             <div class="criarConta">
@@ -91,7 +91,23 @@
 
             <button type="submit" class="btn-submit">Cadastrar</button>
           </form>
+          <form id="recuperar" action="" method="post">
+            <div class="apresentacaoLogin">
+              <h3>Recuperar senha</h3>
+              <h5>Informe seu e-mail e enviaremos um link para criar uma nova senha.</h5>
+            </div>
 
+            <div class="inputBox">
+              <label for="recuperarEmail">E-mail</label>
+              <input id="recuperarEmail" type="email" name="email" placeholder="Seu e-mail" required />
+            </div>
+
+            <button type="submit" class="btn-submit">Enviar link</button>
+
+            <div class="criarConta">
+              <p><a href="#" id="linkVoltarLogin">Voltar para o login</a></p>
+            </div>
+          </form>
         </div>
       </div>
     </section>

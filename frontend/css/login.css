@@ -200,3 +200,27 @@ form button[type="submit"]:active {
   text-decoration: underline;
   font-weight: 600;
 }
+#selecaoLogin {
+  transition: opacity 0.3s ease, max-height 0.3s ease, margin 0.3s ease, padding 0.3s ease;
+  max-height: 3rem;
+  overflow: hidden;
+}
+
+.forms-wrapper.modo-recuperar #selecaoLogin {
+  opacity: 0;
+  max-height: 0;
+  padding: 0;
+  margin-bottom: -1.5rem;
+  pointer-events: none;
+}
+
+.forms-container form#recuperar {
+  transform: translateY(20px);
+}
+
+.forms-container form#recuperar.active-form {
+  position: relative;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
