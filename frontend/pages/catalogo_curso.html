@@ -1,0 +1,200 @@
+<!doctype html>
+<html class="no-js" lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DaenaComu - Catálogo de Cursos</title>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/catalogo.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Cabeçalho + Faixa Azul -->
+      <daena-header></daena-header>
+
+      <!-- Conteúdo da página -->
+      <main class="conteudo">
+        <div class="catalogo-wrapper">
+          <!-- Filtros -->
+          <aside class="filtros-sidebar">
+            <div class="filtros-header">
+              <h2>Filtros</h2>
+              <button type="button" class="btn-limpar">Limpar</button>
+            </div>
+
+            <!-- Filtro: Área -->
+            <div class="filtro-grupo">
+              <div class="filtro-titulo">
+                <span>Área</span>
+                <hr />
+              </div>
+              <div class="input-busca">
+                <input
+                  type="text"
+                  id="busca-area"
+                  placeholder="Busque por área..."
+                  data-target="lista-area"
+                />
+                <span>🔍</span>
+              </div>
+              <div class="checkbox-lista" id="lista-area">
+                <label><input type="checkbox" /> Negócios</label>
+                <label><input type="checkbox" /> Tecnologia</label>
+                <label><input type="checkbox" /> Design</label>
+                <label><input type="checkbox" /> Comunicação</label>
+                <label><input type="checkbox" /> Finanças</label>
+                <label><input type="checkbox" /> Idiomas</label>
+              </div>
+            </div>
+            <!-- Filtro: Formato -->
+            <div class="filtro-grupo">
+              <div class="filtro-titulo">
+                <span>Formato</span>
+                <hr />
+              </div>
+              <div class="input-busca">
+                <input
+                  type="text"
+                  id="busca-formato"
+                  placeholder="Busque por formato..."
+                  data-target="lista-formato"
+                />
+                <span>🔍</span>
+              </div>
+              <div class="checkbox-lista" id="lista-formato">
+                <label><input type="checkbox" /> Online</label>
+                <label><input type="checkbox" /> Semipresencial</label>
+                <label><input type="checkbox" /> Presencial</label>
+              </div>
+            </div>
+
+            <!-- Filtro: Estado -->
+            <div class="filtro-grupo">
+              <div class="filtro-titulo">
+                <span>Estado</span>
+                <hr />
+              </div>
+              <div class="input-busca">
+                <input
+                  type="text"
+                  id="busca-estado"
+                  placeholder="Busque por Estado..."
+                  data-target="lista-estado"
+                />
+                <span>🔍</span>
+              </div>
+              <span class="sub-label">Mais buscados</span>
+              <div class="checkbox-lista" id="lista-estado">
+                <label><input type="checkbox" /> São Paulo</label>
+                <label><input type="checkbox" /> Rio de Janeiro</label>
+                <label><input type="checkbox" /> Minas Gerais</label>
+                <label><input type="checkbox" /> Bahia</label>
+                <label><input type="checkbox" /> Paraná</label>
+                <label><input type="checkbox" /> Rio Grande do Sul</label>
+              </div>
+            </div>
+
+            <!-- Filtro: Inscrição -->
+            <div class="filtro-grupo">
+              <div class="filtro-titulo">
+                <span>Inscrição</span>
+                <hr />
+              </div>
+              <div class="checkbox-lista" id="lista-inscricao">
+                <label><input type="checkbox" /> Abertas</label>
+                <label><input type="checkbox" /> Em breve</label>
+                <label><input type="checkbox" /> Encerradas</label>
+              </div>
+            </div>
+
+            <!-- Filtro: Instituição -->
+            <div class="filtro-grupo">
+              <div class="filtro-titulo">
+                <span>Instituição</span>
+                <hr />
+              </div>
+              <div class="input-busca">
+                <input
+                  type="text"
+                  id="busca-instituicao"
+                  placeholder="Busque por instituição..."
+                  data-target="lista-instituicao"
+                />
+                <span>🔍</span>
+              </div>
+              <span class="sub-label">Mais buscadas</span>
+              <div class="checkbox-lista" id="lista-instituicao">
+                <label><input type="checkbox" /> Sebrae</label>
+                <label><input type="checkbox" /> Fundação Bradesco</label>
+                <label><input type="checkbox" /> Santander Open Academy</label>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Resultado + Cards -->
+          <section class="catalogo-resultados">
+            <div class="resultados-topo">
+              <p class="contador-cursos">
+                <strong>50 cursos encontrados</strong>
+              </p>
+              <div class="ordenar-box">
+                <span>Ordenar por:</span>
+                <select>
+                  <option>Mais recentes</option>
+                  <option>Melhor avaliados</option>
+                  <option>Ordem alfabética</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Grade com os Web Components dos Cursos -->
+            <div class="cursos-grid">
+              <daena-curso-card
+                instituicao="Fundação Bradesco"
+                logo="../img/LOGO DESKTOP.svg"
+                titulo="Introdução à Administração"
+                detalhes="Online • Todo o Brasil • 10 horas"
+                descricao="Entenda como as organizações funcionam e dê seus primeiros passos na área."
+                rating="4,8"
+                publicado="Publicado em 12/11/2026"
+                status="Inscrições abertas"
+              ></daena-curso-card>
+
+              <daena-curso-card
+                instituicao="Fundação Itaú"
+                logo="../img/LOGO DESKTOP.svg"
+                titulo="Inteligência Artificial para Educadores"
+                detalhes="Online • Todo o Brasil • 30 horas"
+                descricao="Ampliar o repertório de professores sobre las potencialidades do bom uso da IA."
+                rating="4,9"
+                publicado="Publicado em 13/11/2026"
+                status="Inscrições em breve"
+                status-class="encerradas"
+              ></daena-curso-card>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Rodapé -->
+      <daena-footer></daena-footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../components/header/header.js"></script>
+    <script src="../components/footer/footer.js"></script>
+    <script src="../components/curso-card/curso-card.js"></script>
+    <script src="../components/cursos-card/filtros.js"></script>
+  </body>
+</html>
