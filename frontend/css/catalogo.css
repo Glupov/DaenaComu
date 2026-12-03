@@ -1,0 +1,163 @@
+/* Fundo escuro da página inteira */
+main.conteudo {
+  background-color: var(--azulMaisEscuro);
+  padding: 3rem 4vw 5rem 4vw;
+  color: #ffffff;
+}
+
+.catalogo-wrapper {
+  max-width: 75rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 17.5rem 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* --- Barra laterla (Filtros) --- */
+.filtros-sidebar {
+  background-color: #183494;
+  border-radius: 1.5rem;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.filtros-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filtros-header h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.btn-limpar {
+  background: none;
+  color: var(--amarelo);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.filtro-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.filtro-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.filtro-titulo hr {
+  flex: 1;
+  height: 0.06rem;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.input-busca {
+  background-color: #102366;
+  border-radius: 999rem;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.input-busca input {
+  background: none;
+  color: #ffffff;
+  font-size: 0.8rem;
+  width: 100%;
+  outline: none;
+}
+
+.input-busca input::placeholder {
+  color: #94a3b8;
+}
+
+.sub-label {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+.checkbox-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.checkbox-lista label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.checkbox-lista input[type="checkbox"] {
+  appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  background-color: #102366;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.checkbox-lista input[type="checkbox"]:checked {
+  background-color: var(--amarelo);
+}
+
+/* --- Resultados e Cards --- */
+.catalogo-resultados {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.resultados-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contador-cursos strong {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ordenar-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.ordenar-box select {
+  background-color: #183494;
+  color: #ffffff;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Grade de 2 colunas para os cards */
+.cursos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
