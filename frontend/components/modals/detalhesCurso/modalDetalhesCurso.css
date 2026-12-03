@@ -1,0 +1,660 @@
+@import url(C:\Users\Aluno\Desktop\DaenaComu\frontend\css\global.css);
+
+/* =========================================================
+   DaenaComu — Catálogo de cursos
+   Arquivo de estilos
+   ========================================================= */
+/* ---------- 1. Cores e medidas ---------- */
+/* ---------- 2. Base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--azul-marinho);
+  color: var(--texto);
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Manrope", system-ui, sans-serif;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- 3. Botões ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--amarelo);
+  color: #16204a;
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.botao:hover {
+  filter: brightness(1.06);
+}
+
+.botao--pequeno {
+  height: 36px;
+  padding: 0 20px;
+  font-size: 12px;
+}
+
+/* ---------- 4. Cabeçalho ---------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(33, 53, 135, 0.96);
+  border-bottom: 1px solid var(--borda);
+  backdrop-filter: blur(8px);
+}
+
+.cabecalho__conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 64px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.logo__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--amarelo);
+  font-size: 18px;
+}
+
+.menu {
+  display: none;
+  gap: 28px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.menu a {
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.2s;
+}
+
+.menu a:hover {
+  color: var(--amarelo);
+}
+
+.cabecalho__acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Menu aberto no celular */
+.menu--aberto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: absolute;
+  top: 64px;
+  left: 0;
+  right: 0;
+  padding: 12px 20px 20px;
+  background: var(--azul-royal);
+  border-bottom: 1px solid var(--borda);
+}
+
+.menu--aberto a {
+  padding: 8px 0;
+  font-size: 14px;
+  color: #fff;
+}
+
+/* ---------- 5. Hero / busca ---------- */
+.hero {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--borda);
+  background: linear-gradient(180deg, #1a2a63 0%, var(--azul-marinho) 100%);
+}
+
+.hero__etiqueta {
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--amarelo);
+}
+
+.hero__titulo {
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.hero__texto {
+  max-width: 620px;
+  margin-top: 16px;
+  color: var(--texto-suave);
+}
+
+.busca {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 620px;
+  margin-top: 32px;
+}
+
+.busca__campo {
+  flex: 1;
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.busca__campo:focus,
+.grupo__busca:focus,
+.ordenar select:focus {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 1px;
+}
+
+/* ---------- 6. Catálogo (filtros + lista) ---------- */
+.catalogo {
+  display: grid;
+  gap: 32px;
+  padding: 40px 0;
+}
+
+/* Filtros */
+.filtros {
+  padding: 24px;
+  border: 1px solid var(--borda);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.filtros__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filtros__topo h2 {
+  font-size: 18px;
+}
+
+.filtros__limpar {
+  border: 0;
+  background: transparent;
+  color: var(--amarelo);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.grupo {
+  margin-top: 24px;
+}
+
+.grupo h3 {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.grupo__busca {
+  width: 100%;
+  height: 36px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 12px;
+}
+
+.grupo__lista {
+  margin-top: 12px;
+  list-style: none;
+}
+
+.grupo__lista li + li {
+  margin-top: 8px;
+}
+
+.grupo__lista label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texto-suave);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.grupo__lista label:hover {
+  color: #fff;
+}
+
+.grupo__lista input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--amarelo);
+  cursor: pointer;
+}
+
+/* Topo da lista */
+.lista__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.lista__topo strong {
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 16px;
+  color: #fff;
+}
+
+.ordenar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ordenar select {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: #1a2a63;
+  color: #fff;
+  font-size: 14px;
+}
+
+/* Grade de cards */
+.cards {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+/* ---------- 7. Card do curso ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: 22px;
+  background: var(--azul-royal);
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 179, 71, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card__topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card__icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 20px;
+}
+
+.card__instituicao {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--amarelo);
+}
+
+.etiqueta {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.etiqueta--aberta {
+  border-color: rgba(110, 231, 183, 0.4);
+  background: rgba(52, 211, 153, 0.15);
+  color: #a7f3d0;
+}
+
+.etiqueta--breve {
+  border-color: rgba(255, 179, 71, 0.4);
+  background: rgba(255, 179, 71, 0.15);
+  color: var(--amarelo);
+}
+
+.etiqueta--encerrada {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.card__titulo {
+  margin-top: 16px;
+  font-size: 18px;
+}
+
+.card__info {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.card__descricao {
+  flex: 1;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.card__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--borda);
+}
+
+.estrelas {
+  font-size: 12px;
+  color: var(--amarelo);
+}
+
+.estrelas b {
+  margin-left: 4px;
+  color: var(--texto-suave);
+}
+
+.card__data {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.card__link {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--amarelo);
+}
+
+.card__link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 8. Paginação ---------- */
+.paginacao {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.pagina {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--texto-suave);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.pagina:hover {
+  border-color: rgba(255, 179, 71, 0.5);
+  color: var(--amarelo);
+}
+
+.pagina--ativa {
+  border-color: transparent;
+  background: var(--amarelo);
+  color: #16204a;
+  font-weight: 800;
+}
+
+/* ---------- 9. Faixa de sugestão ---------- */
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin: 16px 0 56px;
+  padding: 32px 24px;
+  border-radius: 22px;
+  background: var(--azul-claro);
+  color: #0d1b4c;
+  text-align: center;
+}
+
+.cta__texto h2 {
+  font-size: 18px;
+}
+
+.cta__texto p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #2c3a6b;
+}
+
+/* ---------- 10. Rodapé ---------- */
+.rodape {
+  border-top: 1px solid var(--borda);
+  background: var();
+}
+
+.rodape__conteudo {
+  display: grid;
+  gap: 32px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.rodape__texto {
+  max-width: 380px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.rodape h3 {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.rodape ul {
+  margin-top: 16px;
+  list-style: none;
+}
+
+.rodape li + li {
+  margin-top: 10px;
+}
+
+.rodape li a {
+  font-size: 14px;
+  color: var(--texto-suave);
+  transition: color 0.2s;
+}
+
+.rodape li a:hover {
+  color: var(--amarelo);
+}
+
+.rodape__redes {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.rodape__redes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+.rodape__redes a:hover {
+  border-color: rgba(255, 179, 71, 0.5);
+}
+
+.rodape__copyright {
+  padding: 20px;
+  border-top: 1px solid var(--borda);
+  font-size: 12px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- 11. Telas maiores ---------- */
+@media (min-width: 640px) {
+  .hero__titulo {
+    font-size: 48px;
+  }
+
+  .busca {
+    flex-direction: row;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cta {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    padding: 32px 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu {
+    display: flex;
+  }
+
+  .menu-botao {
+    display: none;
+  }
+
+  .catalogo {
+    grid-template-columns: 280px 1fr;
+    align-items: start;
+  }
+
+  .filtros {
+    position: sticky;
+    top: 88px;
+  }
+
+  .rodape__conteudo {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+}

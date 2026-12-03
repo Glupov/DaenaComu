@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DaenaComu — Catálogo de cursos</title>
+    <meta
+      name="description"
+      content="Encontre cursos gratuitos de instituições reconhecidas e filtre por área, formato e inscrição."
+    />
+     
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="modalDetalhesCurso.css" />
+    <link rel="stylesheet" href="../../../css/global.css" />
+  </head>
+
+  <body>
+    <!-- ================= BUSCA ================= -->
+    <section class="hero">
+      <div class="container">
+        <p class="hero__etiqueta">Cursos gratuitos</p>
+        <h1 class="hero__titulo">Catálogo de cursos</h1>
+        <p class="hero__texto">
+          Encontre cursos gratuitos de instituições reconhecidas e filtre por
+          área, formato e inscrição.
+        </p>
+
+        <form class="busca" onsubmit="return false;">
+          <input
+            class="busca__campo"
+            type="search"
+            placeholder="Busque por curso, área ou instituição"
+          />
+          <button class="botao busca__botao" type="submit">Buscar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= CONTEÚDO ================= -->
+    <main class="container">
+      <div class="catalogo" id="catalogo">
+        <!-- ---------- FILTROS ---------- -->
+        <aside class="filtros">
+          <div class="filtros__topo">
+            <h2>Filtros</h2>
+            <button class="filtros__limpar" type="button">Limpar</button>
+          </div>
+
+          <!-- Área -->
+          <div class="grupo">
+            <h3>Área</h3>
+            <input class="grupo__busca" type="text" placeholder="Buscar área" />
+            <ul class="grupo__lista">
+              <li>
+                <label><input type="checkbox" /> Negócios</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Tecnologia</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Design</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Saúde</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Educação</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Marketing</label>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Formato -->
+          <div class="grupo">
+            <h3>Formato</h3>
+            <ul class="grupo__lista">
+              <li>
+                <label><input type="checkbox" /> Online</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Semipresencial</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Presencial</label>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Estado -->
+          <div class="grupo">
+            <h3>Estado</h3>
+            <input
+              class="grupo__busca"
+              type="text"
+              placeholder="Buscar estado"
+            />
+            <ul class="grupo__lista">
+              <li>
+                <label><input type="checkbox" /> São Paulo</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Rio de Janeiro</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Minas Gerais</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Bahia</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Remoto</label>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Inscrição -->
+          <div class="grupo">
+            <h3>Inscrição</h3>
+            <ul class="grupo__lista">
+              <li>
+                <label><input type="checkbox" /> Abertas</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Em breve</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Encerradas</label>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Instituição -->
+          <div class="grupo">
+            <h3>Instituição</h3>
+            <input
+              class="grupo__busca"
+              type="text"
+              placeholder="Buscar instituição"
+            />
+            <ul class="grupo__lista">
+              <li>
+                <label><input type="checkbox" /> Sebrae</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Fundação Bradesco</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Santander Open Academy</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> SENAI</label>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- ---------- LISTA DE CURSOS ---------- -->
+        <section class="lista">
+          <div class="lista__topo">
+            <p><strong>8</strong> cursos encontrados</p>
+
+            <label class="ordenar">
+              Ordenar por
+              <select>
+                <option>Mais recentes</option>
+                <option>Mais populares</option>
+                <option>A a Z</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="cards">
+            <!-- CARD 1 -->
+            <article class="card">
+              <div class="card__topo">
+                <span class="card__icone">💼</span>
+                <div>
+                  <p class="card__instituicao">Fundação Bradesco</p>
+                  <span class="etiqueta etiqueta--aberta"
+                    >Inscrições abertas</span
+                  >
+                </div>
+              </div>
+              <h3 class="card__titulo">Introdução à Administração</h3>
+              <p class="card__info">Online · Todo Brasil · 10 horas</p>
+              <p class="card__descricao">
+                Aprenda os fundamentos da gestão de empresas: planejamento,
+                organização e liderança de equipes.
+              </p>
+              <div class="card__rodape">
+                <span class="estrelas">★★★★★ <b>4.8</b></span>
+                <span class="card__data">12 nov 2026</span>
+              </div>
+              <a class="card__link" href="#">Acessar mais informações →</a>
+            </article>
+
+            <!-- CARD 2 -->
+            <article class="card">
+              <div class="card__topo">
+                <span class="card__icone">📣</span>
+                <div>
+                  <p class="card__instituicao">Sebrae</p>
+                  <span class="etiqueta etiqueta--aberta"
+                    >Inscrições abertas</span
+                  >
+                </div>
+              </div>
+              <h3 class="card__titulo">
+                Marketing Digital para Pequenos Negócios
+              </h3>
+              <p class="card__info">Online · Todo Brasil · 20 horas</p>
+              <p class="card__descricao">
+                Monte sua presença digital, crie conteúdo e atraia clientes
+                usando redes sociais e anúncios.
+              </p>
+              <div class="card__rodape">
+                <span class="estrelas">★★★★★ <b>4.7</b></span>
+                <span class="card__data">10 nov 2026</span>
+              </div>
+              <a class="card__link" href="#">Acessar mais informações →</a>
+            </article>
+
+            <!-- CARD 3 -->
+            <article class="card">
+              <div class="card__topo">
+                <span class="card__icone">💻</span>
+                <div>
+                  <p class="card__instituicao">Santander Open Academy</p>
+                  <span class="etiqueta etiqueta--breve"
+                    >Inscrições em breve</span
+                  >
+                </div>
+              </div>
+              <h3 class="card__titulo">Programação Web do Zero</h3>
+              <p class="card__info">Online · Todo Brasil · 40 horas</p>
+              <p class="card__descricao">
+                HTML, CSS e JavaScript na prática para criar suas primeiras
+                páginas e entender a lógica da programação.
+              </p>
+              <div class="card__rodape">
+                <span class="estrelas">★★★★★ <b>4.9</b></span>
+                <span class="card__data">08 nov 2026</span>
+              </div>
+              <a class="card__link" href="#">Acessar mais informações →</a>
+            </article>
+
+            <!-- CARD 4 -->
+            <article class="card">
+              <div class="card__topo">
+                <span class="card__icone">🎨</span>
+                <div>
+                  <p class="card__instituicao">SENAI</p>
+                  <span class="etiqueta etiqueta--aberta"
+                    >Inscrições abertas</span
+                  >
+                </div>
+              </div>
+              <h3 class="card__titulo">Design Gráfico e Identidade Visual</h3>
+              <p class="card__info">Semipresencial · São Paulo · 60 horas</p>
+              <p class="card__descricao">
+                Crie marcas, paletas de cores e peças gráficas com foco em
+                comunicação visual profissional.
+              </p>
+              <div class="card__rodape">
+                <span class="estrelas">★★★★★ <b>4.6</b></span>
+                <span class="card__data">05 nov 2026</span>
+              </div>
+              <a class="card__link" href="#">Acessar mais informações →</a>
+            </article>
+
+            <!-- CARD 5 -->
+            <article class="card">
+              <div class="card__topo">
+                <span class="card__icone">📊</span>
+                <div>
+                  <p class="card__instituicao">Fundação Bradesco</p>
+                  <span class="etiqueta etiqueta--aberta"
+                    >Inscrições abertas</span
+                  >
+                </div>
+              </div>
+              <h3 class="card__titulo">Finanças Pessoais e Investimentos</h3>
+              <p class="card__info">Online · Todo Brasil · 15 horas</p>
+              <p class="card__descricao">
+                Organize seu orçamento, saia das dívidas e entenda os primeiros
+                passos para investir com segurança.
+              </p>
+              <div class="card__rodape">
+                <span class="estrelas">★★★★★ <b>4.8</b></span>
+                <span class="card__data">02 nov 2026</span>
+              </div>
+              <a class="card__link" href="#">Acessar mais informações →</a>
+            </article>
+
+            <!-- CARD 6 -->
+            <article class="card">
+              <div class="card__topo">
+                <span class="card__icone">🤝</span>
+                <div>
+                  <p class="card__instituicao">Sebrae</p>
+                  <span class="etiqueta etiqueta--encerrada"
+                    >Inscrições encerradas</span
+                  >
+                </div>
+              </div>
+              <h3 class="card__titulo">Gestão de Pessoas e Liderança</h3>
+              <p class="card__info">Presencial · Rio de Janeiro · 24 horas</p>
+              <p class="card__descricao">
+                Desenvolva habilidades de comunicação, feedback e motivação para
+                conduzir times com confiança.
+              </p>
+              <div class="card__rodape">
+                <span class="estrelas">★★★★☆ <b>4.5</b></span>
+                <span class="card__data">30 out 2026</span>
+              </div>
+              <a class="card__link" href="#">Acessar mais informações →</a>
+            </article>
+
+            <!-- CARD 7 -->
+            <article class="card">
+              <div class="card__topo">
+                <span class="card__icone">🌱</span>
+                <div>
+                  <p class="card__instituicao">Santander Open Academy</p>
+                  <span class="etiqueta etiqueta--breve"
+                    >Inscrições em breve</span
+                  >
+                </div>
+              </div>
+              <h3 class="card__titulo">Sustentabilidade e Negócios Verdes</h3>
+              <p class="card__info">Online · Todo Brasil · 12 horas</p>
+              <p class="card__descricao">
+                Entenda práticas sustentáveis aplicadas a empresas e como elas
+                geram valor no mercado.
+              </p>
+              <div class="card__rodape">
+                <span class="estrelas">★★★★☆ <b>4.4</b></span>
+                <span class="card__data">28 out 2026</span>
+              </div>
+              <a class="card__link" href="#">Acessar mais informações →</a>
+            </article>
+
+            <!-- CARD 8 -->
+            <article class="card">
+              <div class="card__topo">
+                <span class="card__icone">📷</span>
+                <div>
+                  <p class="card__instituicao">SENAI</p>
+                  <span class="etiqueta etiqueta--aberta"
+                    >Inscrições abertas</span
+                  >
+                  
+                </div>
+              </div>
+              <h3 class="card__titulo">Fotografia para Redes Sociais</h3>
+              <p class="card__info">Semipresencial · Minas Gerais · 18 horas</p>
+              <p class="card__descricao">
+                Composição, iluminação e edição com o celular para produzir
+                imagens que chamam atenção.
+              </p>
+              <div class="card__rodape">
+                <span class="estrelas">★★★★★ <b>4.7</b></span>
+                <span class="card__data">25 out 2026</span>
+              </div>
+              <a class="card__link" href="#">Acessar mais informações →</a>
+            </article>
+          </div>
+
+          <!-- ---------- PAGINAÇÃO ---------- -->
+          <nav class="paginacao">
+            <button class="pagina pagina--ativa" type="button">1</button>
+            <button class="pagina" type="button">2</button>
+            <button class="pagina" type="button">3</button>
+            <button class="pagina" type="button">…</button>
+            <button class="pagina" type="button">›</button>
+          </nav>
+        </section>
+      </div>
+
+      <!-- ---------- FAIXA DE SUGESTÃO ---------- -->
+      <section class="cta">
+        <div class="cta__texto">
+          <h2>Não encontrou o que procura?</h2>
+          <p>Sugira um curso para o catálogo e ajude a comunidade.</p>
+        </div>
+        <a class="botao" href="#">Sugerir curso</a>
+      </section>
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="rodape">
+      <div class="container rodape__conteudo">
+        <div>
+          <a class="logo" href="#">
+            <span class="logo__icone">🎓</span>
+            <span>DaenaComu</span>
+          </a>
+          <p class="rodape__texto">
+            Conectamos pessoas a cursos gratuitos de qualidade, reunindo
+            oportunidades de instituições reconhecidas em um só lugar.
+          </p>
+        </div>
+
+        <div>
+          <h3>Site</h3>
+          <ul>
+            <li><a href="#">Sobre nós</a></li>
+            <li><a href="#catalogo">Catálogo de cursos</a></li>
+            <li><a href="#">Comunidade</a></li>
+            <li><a href="#">Como apoiar</a></li>
+            <li><a href="#">Contato</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Redes sociais</h3>
+          <div class="rodape__redes">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="YouTube">▶️</a>
+            <a href="#" aria-label="Facebook">👍</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="rodape__copyright">
+        © 2026 DaenaComu. Todos os direitos reservados.
+      </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+  </body>
+</html>

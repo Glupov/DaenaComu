@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DaenaComu — Catálogo de cursos</title>
+    <link rel="stylesheet" href="catalogo.css" />
+  </head>
+  <body>
+    <!-- Topo com logo, links de menu e botão de login -->
+    <header class="topo">
+      <div class="logo">Daena<span>Camu</span></div>
+      <nav class="menu">
+        <a href="#">CURSOS</a><a href="#">COMUNICAÇÃO</a
+        ><a href="#">COMO AJUDAR</a><a href="#">SOBRE NÓS</a>
+      </nav>
+      <button class="amarelo">LOGIN</button>
+    </header>
+
+    <!-- Hero com título e barra de pesquisa funcional -->
+    <section class="hero">
+      <div class="dentro">
+        <h1>Catálogo de cursos</h1>
+        <p>Encontre cursos gratuitos e oportunidades para crescer.</p>
+        <form class="busca" id="form-busca">
+          <input
+            id="campo-busca"
+            placeholder="Busque por curso, área ou instituição"
+          />
+          <button class="amarelo">Buscar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Conteúdo principal: barra lateral de filtros e grade de cursos -->
+    <main class="conteudo">
+      <aside class="filtros">
+        <div class="filtros-topo"><b>Filtros</b><a>Limpar</a></div>
+        <h4>Área</h4>
+        <label><input type="checkbox" /> Negócio</label>
+        <label><input type="checkbox" /> Tecnologia</label>
+        <label><input type="checkbox" /> Comunicação</label>
+        <h4>Formato</h4>
+        <label><input type="checkbox" /> Online</label>
+        <label><input type="checkbox" /> Presencial</label>
+        <label><input type="checkbox" /> Híbrido</label>
+        <h4>Cidade</h4>
+        <label><input type="checkbox" /> Todo o Brasil</label>
+        <label><input type="checkbox" /> São Paulo</label>
+        <label><input type="checkbox" /> Rio de Janeiro</label>
+        <h4>Inscrição</h4>
+        <label><input type="checkbox" /> Abertas</label>
+        <label><input type="checkbox" /> Em breve</label>
+      </aside>
+
+      <section>
+        <div class="lista-topo">
+          <b id="contador"></b>
+          <label
+            >Ordenar por
+            <select>
+              <option>Mais relevantes</option>
+              <option>Mais recentes</option>
+            </select></label
+          >
+        </div>
+        <!-- Os cards são inseridos aqui pelo JavaScript -->
+        <div class="grade" id="grade"></div>
+        <div class="pag">
+          <span class="ativo">1</span><span>2</span><span>3</span><span>›</span>
+        </div>
+      </section>
+    </main>
+
+    <div class="cta">
+      Não encontrou o que procura? Sugira um curso para o catálogo.
+    </div>
+
+    <footer class="rodape">
+      <div class="rodape-topo">
+        <div>
+          <div class="logo">Daena<span>Comu</span></div>
+          <p>
+            Ajudamos jovens a encontrar cursos gratuitos e oportunidades para o
+            futuro.
+          </p>
+        </div>
+        <div>
+          <p><b>Links</b></p>
+          <p>Sobre nós</p>
+          <p>Catálogo de cursos</p>
+          <p>Comunicação</p>
+        </div>
+        <div>
+          <p><b>Contato</b></p>
+          <p>contato@DaenaComu.com.br</p>
+          <p>Termos de uso</p>
+        </div>
+      </div>
+      <div class="rodape-base">
+        © 2026 DaenaComu. Todos os direitos reservados.
+      </div>
+    </footer>
+
+    <!-- MODAL: sobe de baixo ao clicar em qualquer curso -->
+    <div class="fundo" id="fundo"></div>
+    <div
+      class="painel"
+      id="painel"
+      role="dialog"
+      aria-label="Detalhes do curso"
+    >
+      <button class="painel-barra" id="painel-barra" aria-label="Fechar">
+        <span id="painel-area">Curso</span>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+      <div class="painel-rolagem" id="rolagem"></div>
+    </div>
+
+    <script src="cursos-dados.js"></script>
+    <script src="catalogo.js"></script>
+  </body>
+</html>
