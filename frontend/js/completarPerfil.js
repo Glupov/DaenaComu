@@ -56,12 +56,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   btnContinuar.addEventListener('click', () => {
     const nomeSocial = document.getElementById('nomeSocial');
+    const nascimento = document.getElementById('nascimento');
+
     if (!nomeSocial.value.trim()) {
       nomeSocial.reportValidity();
       return;
     }
+
+    if (!nascimento.value) {
+      nascimento.reportValidity();
+      return;
+    }
+
     irParaEtapa(2);
   });
+
 
   btnVoltar.addEventListener('click', () => {
     irParaEtapa(1);
