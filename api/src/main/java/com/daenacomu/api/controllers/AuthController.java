@@ -44,7 +44,7 @@ public class AuthController {
                 .ok(new BaseResponse<>(true, "Login realizado com sucesso", usuario, null));
     }
 
-    @PatchMapping("/complete-registration/")
+    @PatchMapping("/complete-registration")
     public ResponseEntity<BaseResponse<UsuarioResponse>> completarRegistro(
             @Valid @RequestBody RegistroCompletoRequest request,
             @AuthenticationPrincipal UserDetails userDetails) {
