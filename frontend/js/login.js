@@ -1,3 +1,5 @@
+import {cadastroService, loginService, completarPerfilService} from "../services/LoginService.js";
+
 document.addEventListener('DOMContentLoaded', () => {
   const formsWrapper = document.querySelector('.forms-wrapper');
   const entrarBtn = document.getElementById('entrarBtn');
@@ -56,7 +58,13 @@ document.addEventListener('DOMContentLoaded', () => {
   formEntrar.addEventListener('submit', async (e) => {
     e.preventDefault();
     const dados = Object.fromEntries(new FormData(formEntrar));
-    console.log('Login:', dados);
+    const response = await loginService(dados);
+
+    if (!response.ok) {
+      alert(response.message || 'E-mail ou senha inválidos.');
+      return;
+    }
+    window.location.href = '../pages/comunidade.html';
   });
 
   formCadastrar.addEventListener('submit', async (e) => {
@@ -66,7 +74,26 @@ document.addEventListener('DOMContentLoaded', () => {
       alert('As senhas não coincidem!');
       return;
     }
-    console.log('Cadastro:', dados);
+    const payloadRegistro = {
+      nome: dados.nome,
+      email: dados.email,
+      senha: dados.senha
+    };
+    const response = await cadastroService(payloadRegistro);
+    if (!response.ok) {
+      alert(response.message || 'Erro ao cadastrar usuário.');
+      return;
+    }
+    const loginAuto = await loginService({
+      email: dados.email,
+      senha: dados.senha
+    });
+    if (loginAuto.ok) {
+      window.location.href = './completar-cadastro.html';
+    } else {
+      alert('Conta criada! Faça login para completar seu perfil.');
+      mostrarFormulario('login');
+    }
   });
 
   formRecuperar.addEventListener('submit', async (e) => {
