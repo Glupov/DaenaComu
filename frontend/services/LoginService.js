@@ -1,4 +1,4 @@
-
+import { API_URL } from './config.js'
 async function tratarResponse(response) {
   const data = await response.json().catch(() => ({}));
 
@@ -12,7 +12,7 @@ async function tratarResponse(response) {
 
 export async function loginService(payLoad) {
   try {
-    const response = await fetch('http://localhost:8080/api/v1/auth/login', {
+    const response = await fetch(`${API_URL}/api/v1/auth/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -35,7 +35,7 @@ export async function loginService(payLoad) {
 
 export async function cadastroService(payLoad) {
   try {
-    const response = await fetch('http://localhost:8080/api/v1/auth/register', {
+    const response = await fetch(`${API_URL}/api/v1/auth/register`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -51,7 +51,7 @@ export async function completarPerfilService(payLoad) {
   const token = localStorage.getItem('token');
   console.log(token);
   try {
-    const response = await fetch('http://localhost:8080/api/v1/auth/complete-registration', {
+    const response = await fetch(`${API_URL}/api/v1/auth/complete-registration`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
