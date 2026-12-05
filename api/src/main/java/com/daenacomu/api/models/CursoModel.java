@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.UuidGenerator;
 
+import java.time.Instant;
 import java.util.Set;
 import java.util.UUID;
 
@@ -35,7 +36,7 @@ public class CursoModel extends BaseModel{
     private String url;
 
     @Column(name = "requisitos", nullable = false)
-    private Double requisitos;
+    private String requisitos;
 
     @Column(name = "modalidade", nullable = false)
     private String modalidade;
@@ -43,7 +44,14 @@ public class CursoModel extends BaseModel{
     @Column(name = "status_inscricao", nullable = false, columnDefinition = "RASCUNHO")
     private String status;
 
+    @Column(name = "data_publicacao")
+    Instant dataPublicacao;
 
+    @Column(name = "prazo_inscricao")
+    private Instant prazoInscricao;
+
+    @Column(name = "carga_horaria_minutos")
+    private Integer cargaHoraria;
     @ManyToOne
     @JoinColumn(name = "instituicao_id", nullable = false)
     private InstituicaoModel instituicao;
