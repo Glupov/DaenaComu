@@ -7,7 +7,7 @@ import lombok.Setter;
 import org.hibernate.annotations.UuidGenerator;
 
 import java.time.Instant;
-import java.util.Set;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -65,16 +65,16 @@ public class CursoModel extends BaseModel{
             joinColumns = @JoinColumn(name = "curso_id"),
             inverseJoinColumns = @JoinColumn(name = "area_id")
     )
-    private Set<AreaModel> areas;
+    private List<AreaModel> areas;
 
     @ManyToMany(mappedBy = "cursos")
-    private Set<CarreiraModel> carreiras;
+    private List<CarreiraModel> carreiras;
 
     @OneToMany(mappedBy = "curso")
-    private Set<ConteudoModel> conteudos;
+    private List<ConteudoModel> conteudos;
 
     @OneToMany(mappedBy = "curso")
-    private Set<AvaliacaoModel> avaliacoes;
+    private List<AvaliacaoModel> avaliacoes;
 
 
 
