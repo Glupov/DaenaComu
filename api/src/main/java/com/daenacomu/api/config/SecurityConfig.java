@@ -37,7 +37,17 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/api/v1/health",
+                                "/api/v1/cursos/**",
+                                "/api/v1/instituicoes/**",
+                                "/api/v1/unidades/**",
+                                "/api/v1/enderecos/**",
+                                "/api/v1/areas/**",
+                                "/api/v1/paises/**",
+                                "/api/v1/estados/**",
+                                "/api/v1/cidades/**"
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)

@@ -3,7 +3,6 @@ package com.daenacomu.api.controllers;
 import com.daenacomu.api.dto.responses.BaseResponse;
 import com.daenacomu.api.dto.responses.CidadeResponse;
 import com.daenacomu.api.dto.responses.EstadoResponse;
-import com.daenacomu.api.mappers.EstadoMapper;
 import com.daenacomu.api.services.CidadeService;
 import com.daenacomu.api.services.EstadoService;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +20,7 @@ public class EstadoController {
     private final EstadoService estadoService;
     private final CidadeService cidadeService;
 
-    public EstadoController(EstadoService estadoService, EstadoMapper estadoMapper, CidadeService cidadeService) {
+    public EstadoController(EstadoService estadoService, CidadeService cidadeService) {
         this.estadoService = estadoService;
         this.cidadeService = cidadeService;
     }

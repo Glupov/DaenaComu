@@ -18,14 +18,14 @@ public class UnidadeController {
         this.unidadeService = unidadeService;
     }
 
-    @GetMapping("/{instituicaoId}")
-    public ResponseEntity<BaseResponse<List<UnidadeResponse>>> getUnidadesPorInstituicao(@PathVariable Integer instituicaoId){
-        List<UnidadeResponse> unidades = unidadeService.buscarPorInstituicao(instituicaoId);
-        return ResponseEntity.ok(new BaseResponse<>(true, "Unidades encontradas", unidades, null));
-    }
     @GetMapping
-    public ResponseEntity<BaseResponse<List<UnidadeResponse>>> getTodasUnidades(){
-        List<UnidadeResponse> unidades = unidadeService.buscarTodasUnidades();
+    public ResponseEntity<BaseResponse<List<UnidadeResponse>>> getTodasUnidades(
+            @RequestParam(required = false) Integer instituicaoId) {
+
+        List<UnidadeResponse> unidades = (instituicaoId != null)
+                ? unidadeService.buscarPorInstituicao(instituicaoId)
+                : unidadeService.buscarTodasUnidades();
+
         return ResponseEntity.ok(new BaseResponse<>(true, "Unidades encontradas", unidades, null));
     }
 }
