@@ -18,6 +18,10 @@ public class UnidadeMapper {
     }
 
     public UnidadeResponse entityToResponse(UnidadeModel unidade) {
+        if (unidade == null) {
+            return null;
+        }
+
         return new UnidadeResponse(
                 unidade.getId(),
                 unidade.getNome(),
