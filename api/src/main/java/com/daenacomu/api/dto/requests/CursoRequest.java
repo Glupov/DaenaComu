@@ -1,6 +1,9 @@
 package com.daenacomu.api.dto.requests;
 
 
+import java.time.Instant;
+import java.util.List;
+
 public record CursoRequest(
         String nome,
         String descricao,
@@ -9,9 +12,11 @@ public record CursoRequest(
         String requisitos,
         String modalidade,
         String status,
-        Integer instituicaoid,
-        Integer unidadeid,
-        Integer[] areasid
+        Instant dataPublicacao,
+        Instant prazoInscricao,
+        Integer cargaHoraria,
+        InstituicaoRequest instituicao,
+        UnidadeRequest unidade,
+        List<AreaRequest> areas
 ) {
-
 }

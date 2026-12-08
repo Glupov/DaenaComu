@@ -1,13 +1,16 @@
 package com.daenacomu.api.mappers;
 
 import com.daenacomu.api.dto.requests.CursoRequest;
+import com.daenacomu.api.dto.responses.CursoCardResponse;
 import com.daenacomu.api.dto.responses.CursoResponse;
 import com.daenacomu.api.models.*;
+import com.daenacomu.api.enums.ModalidadeCurso;
+import com.daenacomu.api.enums.StatusInscricaoCurso;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 
 @Component
 public class CursoMapper {
@@ -39,8 +42,8 @@ public class CursoMapper {
                 curso.getImagem(),
                 curso.getUrl(),
                 curso.getRequisitos(),
-                curso.getModalidade(),
-                curso.getStatus(),
+                curso.getModalidade() != null ? curso.getModalidade().name() : null,
+                curso.getStatus() != null ? curso.getStatus().name() : null,
                 calcularMediaAvaliacoes(curso.getAvaliacoes()),
                 instituicaoMapper.entityToResponse(curso.getInstituicao()),
                 unidadeMapper.entityToResponse(curso.getUnidade()),
@@ -87,12 +90,47 @@ public class CursoMapper {
         curso.setImagem(request.imagem());
         curso.setUrl(request.url());
         curso.setRequisitos(request.requisitos());
-        curso.setModalidade(request.modalidade());
-        curso.setStatus(request.status());
+        curso.setDataPublicacao(request.dataPublicacao());
+        curso.setPrazoInscricao(request.prazoInscricao());
+        curso.setCargaHoraria(request.cargaHoraria());
+
+        if (request.modalidade() != null && !request.modalidade().isBlank()) {
+            curso.setModalidade(ModalidadeCurso.valueOf(request.modalidade().trim().toUpperCase()));
+        }
+
+        if (request.status() != null && !request.status().isBlank()) {
+            curso.setStatus(StatusInscricaoCurso.valueOf(request.status().trim().toUpperCase()));
+        } else {
+            curso.setStatus(StatusInscricaoCurso.RASCUNHO);
+        }
+
         curso.setInstituicao(instituicao);
         curso.setUnidade(unidade);
-        curso.setAreas(areas != null ? areas : Collections.emptyList());
+        curso.setAreas(areas != null ? areas : new ArrayList<>());
 
         return curso;
+    }
+
+    public CursoCardResponse entityToCardResponse(CursoModel curso) {
+        if (curso == null) {
+            return null;
+        }
+        return new CursoCardResponse(
+                curso.getId(),
+                curso.getNome(),
+                curso.getStatus() != null ? curso.getStatus().name() : null,
+                curso.getModalidade() != null ? curso.getModalidade().name() : null,
+                calcularMediaAvaliacoes(curso.getAvaliacoes()),
+                curso.getDataPublicacao()
+        );
+    }
+
+    public List<CursoCardResponse> toCursoCardListResponse(List<CursoModel> cursos) {
+        if (cursos == null || cursos.isEmpty()) {
+            return Collections.emptyList();
+        }
+        return cursos.stream()
+                .map(this::entityToCardResponse)
+                .toList();
     }
 }

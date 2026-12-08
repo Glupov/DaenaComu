@@ -27,7 +27,7 @@ public class AvaliacaoMapper {
                 avaliacao.getId(),
                 avaliacao.getPontos(),
                 avaliacao.getComentario(),
-                usuarioMapper.entityToResponse(avaliacao.getUsuario())
+                usuarioMapper.toUsuarioResponse(avaliacao.getUsuario())
         );
     }
 

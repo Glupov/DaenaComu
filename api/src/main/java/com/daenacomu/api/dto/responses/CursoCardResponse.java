@@ -8,8 +8,7 @@ public record CursoCardResponse(
         String nome,
         String status,
         String modalidade,
-        Integer mediaAvaliacao,
-        Instant dataPubicacao
+        Double mediaAvaliacao,
+        Instant dataPublicacao
 ) {
-
 }

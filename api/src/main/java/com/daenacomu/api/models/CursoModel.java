@@ -1,10 +1,14 @@
 package com.daenacomu.api.models;
 
+import com.daenacomu.api.enums.ModalidadeCurso;
+import com.daenacomu.api.enums.StatusInscricaoCurso;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 import java.util.List;
@@ -38,11 +42,15 @@ public class CursoModel extends BaseModel{
     @Column(name = "requisitos", nullable = false)
     private String requisitos;
 
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(name = "modalidade", nullable = false)
-    private String modalidade;
+    private ModalidadeCurso modalidade;
 
-    @Column(name = "status_inscricao", nullable = false, columnDefinition = "RASCUNHO")
-    private String status;
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(name = "status_inscricao", nullable = false)
+    private StatusInscricaoCurso status;
 
     @Column(name = "data_publicacao")
     Instant dataPublicacao;
@@ -60,8 +68,8 @@ public class CursoModel extends BaseModel{
     @JoinColumn(name = "unidade_id")
     private UnidadeModel unidade;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    @JoinTable(name = "cursos_areas",
+    @ManyToMany()
+    @JoinTable(name = "areas_cursos",
             joinColumns = @JoinColumn(name = "curso_id"),
             inverseJoinColumns = @JoinColumn(name = "area_id")
     )
