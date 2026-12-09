@@ -46,7 +46,8 @@ public class SecurityConfig {
                                 "/api/v1/areas/**",
                                 "/api/v1/paises/**",
                                 "/api/v1/estados/**",
-                                "/api/v1/cidades/**"
+                                "/api/v1/cidades/**",
+                                "/api/v1/postagens/**"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
