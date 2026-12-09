@@ -17,7 +17,7 @@ class DaenaFooter extends HTMLElement {
 
           <ul class="rodape-links">
             <li><a href="${base}index.html#section6">Sobre nós</a></li>
-            <li><a href="${base}pages/cursos.html">Catálogo de cursos</a></li>
+            <li><a href="${base}pages/catalogo_cursos.html">Catálogo de cursos</a></li>
             <li><a href="${base}pages/comunidade.html">Comunidade</a></li>
             <li><a href="${base}pages/apoiar.html">Como apoiar</a></li>
           </ul>
