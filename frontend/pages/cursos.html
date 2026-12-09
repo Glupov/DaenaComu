@@ -1,29 +1,39 @@
 <!doctype html>
+
 <html class="no-js" lang="pt-br">
   <head>
     <meta charset="utf-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
     <title>DaenaComu - Catálogo de Cursos</title>
 
     <!-- Fontes -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <!-- CSS -->
+
     <link rel="stylesheet" href="../css/global.css" />
+
     <link rel="stylesheet" href="../css/catalogo.css" />
   </head>
 
   <body>
     <div class="container">
       <!-- Cabeçalho + Faixa Azul -->
+
       <daena-header></daena-header>
 
       <!-- Conteúdo da página -->
+
       <main class="conteudo">
         <div class="catalogo-wrapper">
           <!-- Filtros -->
@@ -55,8 +65,11 @@
                 <label><input type="checkbox" /> Comunicação</label>
                 <label><input type="checkbox" /> Finanças</label>
                 <label><input type="checkbox" /> Idiomas</label>
+                <label><input type="checkbox" /> Educação</label>
+                <label><input type="checkbox" /> Saúde e Bem-estar</label>
               </div>
             </div>
+
             <!-- Filtro: Formato -->
             <div class="filtro-grupo">
               <div class="filtro-titulo">
@@ -94,7 +107,6 @@
                 />
                 <span>🔍</span>
               </div>
-              <span class="sub-label">Mais buscados</span>
               <div class="checkbox-lista" id="lista-estado">
                 <label><input type="checkbox" /> São Paulo</label>
                 <label><input type="checkbox" /> Rio de Janeiro</label>
@@ -110,6 +122,15 @@
               <div class="filtro-titulo">
                 <span>Inscrição</span>
                 <hr />
+              </div>
+              <div class="input-busca">
+                <input
+                  type="text"
+                  id="busca-inscricao"
+                  placeholder="Busque por status..."
+                  data-target="lista-inscricao"
+                />
+                <span>🔍</span>
               </div>
               <div class="checkbox-lista" id="lista-inscricao">
                 <label><input type="checkbox" /> Abertas</label>
@@ -133,7 +154,6 @@
                 />
                 <span>🔍</span>
               </div>
-              <span class="sub-label">Mais buscadas</span>
               <div class="checkbox-lista" id="lista-instituicao">
                 <label><input type="checkbox" /> Sebrae</label>
                 <label><input type="checkbox" /> Fundação Bradesco</label>
@@ -141,24 +161,29 @@
               </div>
             </div>
           </aside>
-
           <!-- Resultado + Cards -->
+
           <section class="catalogo-resultados">
             <div class="resultados-topo">
               <p class="contador-cursos">
                 <strong>50 cursos encontrados</strong>
               </p>
+
               <div class="ordenar-box">
                 <span>Ordenar por:</span>
+
                 <select>
                   <option>Mais recentes</option>
+
                   <option>Melhor avaliados</option>
+
                   <option>Ordem alfabética</option>
                 </select>
               </div>
             </div>
 
             <!-- Grade com os Web Components dos Cursos -->
+
             <div class="cursos-grid">
               <daena-curso-card
                 instituicao="Fundação Bradesco"
@@ -188,10 +213,12 @@
       </main>
 
       <!-- Rodapé -->
+
       <daena-footer></daena-footer>
     </div>
 
     <!-- Scripts -->
+
     <script src="../components/header/header.js"></script>
     <script src="../components/footer/footer.js"></script>
     <script src="../components/curso-card/curso-card.js"></script>

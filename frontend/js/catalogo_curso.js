@@ -1,36 +1,53 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const inputsBusca = document.querySelectorAll(
-    ".filtros-sidebar .filtro-grupo .input-busca input",
+  const filtroGrupos = document.querySelectorAll(
+    ".filtros-sidebar .filtro-grupo",
   );
   const btnLimpar = document.querySelector(".btn-limpar");
 
-  //   Lógica de Filtro em tempo real
-  inputsBusca.forEach((input) => {
-    input.addEventListener("input", (e) => {
-      const termo = e.target.value.toLowerCase().trim();
-      const targetId = e.target.getAttribute("data-target");
-      const listaContainer = document.getElementById(targetId);
+  filtroGrupos.forEach((grupo) => {
+    const input = grupo.querySelector(".input-busca input");
+    const labels = grupo.querySelectorAll(".checkbox-lista label");
 
-      if (!listaContainer) return;
+    if (!input) return;
 
-      const labels = listaContainer.querySelectorAll("label");
+    // Função central que decide o que fica visível na lista
+    const atualizarVisibilidade = () => {
+      const termo = input.value.toLowerCase().trim();
 
       labels.forEach((label) => {
+        const checkbox = label.querySelector("input[type='checkbox']");
         const textoLabel = label.textContent.toLowerCase();
+        const estaMarcado = checkbox && checkbox.checked;
+        const combinaComBusca = termo !== "" && textoLabel.includes(termo);
 
-        if (textoLabel.includes(termo)) {
-          label.style.display = "";
+        // Fica visível se ESTIVER MARCADO (fixo) OU se COMBINAR COM A PESQUISA atual
+        if (estaMarcado || combinaComBusca) {
+          label.classList.add("visivel");
         } else {
-          label.style.display = "none";
+          label.classList.remove("visivel");
         }
       });
+    };
+
+    // Atualiza ao digitar na caixinha
+    input.addEventListener("input", atualizarVisibilidade);
+
+    // Atualiza ao marcar/desmarcar qualquer checkbox (mantém fixo se marcado, esconde se desmarcado fora da busca)
+    labels.forEach((label) => {
+      const checkbox = label.querySelector("input[type='checkbox']");
+      if (checkbox) {
+        checkbox.addEventListener("change", atualizarVisibilidade);
+      }
     });
   });
 
-  //   Bortão limpar
+  // Botão Limpar: apaga buscas, desmarca checkboxes e oculta todas as listas
   if (btnLimpar) {
     btnLimpar.addEventListener("click", () => {
-      inputsBusca.forEach((input) => {
+      const inputs = document.querySelectorAll(
+        ".filtros-sidebar .input-busca input",
+      );
+      inputs.forEach((input) => {
         input.value = "";
       });
 
@@ -45,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ".filtros-sidebar .checkbox-lista label",
       );
       labels.forEach((label) => {
-        label.style.display = "";
+        label.classList.remove("visivel");
       });
     });
   }
