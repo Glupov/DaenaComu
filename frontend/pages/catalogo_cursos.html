@@ -58,17 +58,9 @@
                 />
                 <span>🔍</span>
               </div>
-              <div class="checkbox-lista" id="lista-area">
-                <label><input type="checkbox" /> Negócios</label>
-                <label><input type="checkbox" /> Tecnologia</label>
-                <label><input type="checkbox" /> Design</label>
-                <label><input type="checkbox" /> Comunicação</label>
-                <label><input type="checkbox" /> Finanças</label>
-                <label><input type="checkbox" /> Idiomas</label>
-                <label><input type="checkbox" /> Educação</label>
-                <label><input type="checkbox" /> Saúde e Bem-estar</label>
-              </div>
+              <div class="checkbox-lista" id="lista-area"></div>
             </div>
+
 
             <!-- Filtro: Formato -->
             <div class="filtro-grupo">
@@ -86,10 +78,11 @@
                 <span>🔍</span>
               </div>
               <div class="checkbox-lista" id="lista-formato">
-                <label><input type="checkbox" /> Online</label>
-                <label><input type="checkbox" /> Semipresencial</label>
-                <label><input type="checkbox" /> Presencial</label>
+                <label><input type="checkbox" value="ONLINE" /> Online</label>
+                <label><input type="checkbox" value="HIBRIDO" /> Híbrido</label>
+                <label><input type="checkbox" value="PRESENCIAL" /> Presencial</label>
               </div>
+
             </div>
 
             <!-- Filtro: Estado -->
@@ -107,14 +100,8 @@
                 />
                 <span>🔍</span>
               </div>
-              <div class="checkbox-lista" id="lista-estado">
-                <label><input type="checkbox" /> São Paulo</label>
-                <label><input type="checkbox" /> Rio de Janeiro</label>
-                <label><input type="checkbox" /> Minas Gerais</label>
-                <label><input type="checkbox" /> Bahia</label>
-                <label><input type="checkbox" /> Paraná</label>
-                <label><input type="checkbox" /> Rio Grande do Sul</label>
-              </div>
+              <div class="checkbox-lista" id="lista-estado"></div>
+
             </div>
 
             <!-- Filtro: Inscrição -->
@@ -133,9 +120,9 @@
                 <span>🔍</span>
               </div>
               <div class="checkbox-lista" id="lista-inscricao">
-                <label><input type="checkbox" /> Abertas</label>
-                <label><input type="checkbox" /> Em breve</label>
-                <label><input type="checkbox" /> Encerradas</label>
+                <label><input type="checkbox" value="ABERTA" /> Abertas</label>
+                <label><input type="checkbox" value="RASCUNHO" /> Em breve</label>
+                <label><input type="checkbox" value="ENCERRADA" /> Encerradas</label>
               </div>
             </div>
 
@@ -154,11 +141,8 @@
                 />
                 <span>🔍</span>
               </div>
-              <div class="checkbox-lista" id="lista-instituicao">
-                <label><input type="checkbox" /> Sebrae</label>
-                <label><input type="checkbox" /> Fundação Bradesco</label>
-                <label><input type="checkbox" /> Santander Open Academy</label>
-              </div>
+              <div class="checkbox-lista" id="lista-instituicao"></div>
+
             </div>
           </aside>
           <!-- Resultado + Cards -->
@@ -166,48 +150,19 @@
           <section class="catalogo-resultados">
             <div class="resultados-topo">
               <p class="contador-cursos">
-                <strong>50 cursos encontrados</strong>
+                <strong>Carregando cursos...</strong>
               </p>
-
               <div class="ordenar-box">
                 <span>Ordenar por:</span>
-
-                <select>
-                  <option>Mais recentes</option>
-
-                  <option>Melhor avaliados</option>
-
-                  <option>Ordem alfabética</option>
+                <select id="select-ordenar">
+                  <option value="dataPublicacao,desc">Mais recentes</option>
+                  <option value="nome,asc">Ordem alfabética</option>
                 </select>
               </div>
             </div>
+            <div class="cursos-grid" id="cursos-grid"></div>
+            <div class="paginacao-wrapper" id="paginacao-cursos"></div>
 
-            <!-- Grade com os Web Components dos Cursos -->
-
-            <div class="cursos-grid">
-              <daena-curso-card
-                instituicao="Fundação Bradesco"
-                logo="../img/LOGO DESKTOP.svg"
-                titulo="Introdução à Administração"
-                detalhes="Online • Todo o Brasil • 10 horas"
-                descricao="Entenda como as organizações funcionam e dê seus primeiros passos na área."
-                rating="4,8"
-                publicado="Publicado em 12/11/2026"
-                status="Inscrições abertas"
-              ></daena-curso-card>
-
-              <daena-curso-card
-                instituicao="Fundação Itaú"
-                logo="../img/LOGO DESKTOP.svg"
-                titulo="Inteligência Artificial para Educadores"
-                detalhes="Online • Todo o Brasil • 30 horas"
-                descricao="Ampliar o repertório de professores sobre las potencialidades do bom uso da IA."
-                rating="4,9"
-                publicado="Publicado em 13/11/2026"
-                status="Inscrições em breve"
-                status-class="encerradas"
-              ></daena-curso-card>
-            </div>
           </section>
         </div>
       </main>
@@ -222,6 +177,6 @@
     <script src="../components/header/header.js"></script>
     <script src="../components/footer/footer.js"></script>
     <script src="../components/curso-card/curso-card.js"></script>
-    <script src="../js/catalogo_curso.js"></script>
+    <script src="../js/catalogo_curso.js" type="module"></script>
   </body>
 </html>

@@ -20,7 +20,7 @@ public class AreaService {
         this.areaMapper = areaMapper;
     }
     @Transactional
-    List<AreaResponse> buscarTodasAsAreas (){
+    public List<AreaResponse> buscarTodasAsAreas() {
         List<AreaModel> areas = areaRepository.findAll();
         return areaMapper.toAreaListResponse(areas);
     }

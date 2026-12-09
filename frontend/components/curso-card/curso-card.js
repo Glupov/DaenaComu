@@ -14,26 +14,45 @@ class DaenaCursoCard extends HTMLElement {
       this.getAttribute("instituicao") ||
       this.getAttribute("inst") ||
       "Instituição";
-    const sigla = this.getAttribute("sigla") || "DC";
+
+    const siglaGerada = inst
+      .split(" ")
+      .filter((p) => p.length > 2)
+      .slice(0, 2)
+      .map((p) => p[0].toUpperCase())
+      .join("") || "DC";
+
+    const sigla = this.getAttribute("sigla") || siglaGerada;
     const cor = this.getAttribute("cor") || "#183494";
-    const logo = this.getAttribute("logo") || "";
+    const logo = this.getAttribute("logo") || "../img/LOGO DESKTOP.svg";
     const titulo = this.getAttribute("titulo") || "Nome do Curso";
+
+    const formatoMap = {
+      ONLINE: "Online",
+      PRESENCIAL: "Presencial",
+      HIBRIDO: "Híbrido",
+    };
+    const formatoRaw = this.getAttribute("formato") || "ONLINE";
+    const formatoLabel = formatoMap[formatoRaw.toUpperCase()] || formatoRaw;
+
     const detalhes =
       this.getAttribute("detalhes") ||
       [
-        this.getAttribute("formato") || "Online",
+        formatoLabel,
         this.getAttribute("cidade") || "Todo o Brasil",
-        this.getAttribute("horas") || "12 horas",
-      ].join(" • ");
+        this.getAttribute("horas") || "",
+      ]
+        .filter(Boolean)
+        .join(" • ");
+
     const desc =
       this.getAttribute("descricao") ||
       this.getAttribute("desc") ||
-      "Descrição do curso.";
+      "Clique em acessar mais informações para ver os detalhes completos deste curso.";
 
-    const ratingRaw =
-      this.getAttribute("rating") || this.getAttribute("nota") || "4,8";
+    const ratingRaw = this.getAttribute("rating") ?? this.getAttribute("nota") ?? "0";
     const nota = parseFloat(String(ratingRaw).replace(",", "."));
-    const notaSegura = Number.isNaN(nota) ? 4.8 : nota;
+    const notaSegura = Number.isNaN(nota) ? 0 : Math.min(5, Math.max(0, nota));
 
     const status = this.getAttribute("status") || "Inscrições abertas";
     const statusClass = this.getAttribute("status-class") || "";
@@ -42,20 +61,19 @@ class DaenaCursoCard extends HTMLElement {
       this.getAttribute("data") ||
       "Publicado recentemente";
 
+    const estrelasCheias = Math.round(notaSegura);
     const estrelasTexto =
-      "★".repeat(Math.round(notaSegura)) +
-      "☆".repeat(5 - Math.round(notaSegura));
+      "★".repeat(estrelasCheias) + "☆".repeat(5 - estrelasCheias);
     const notaFormatada = notaSegura.toFixed(1).replace(".", ",");
+
     const isEmBreve =
       status.toLowerCase().includes("breve") ||
+      status.toLowerCase().includes("rascunho") ||
       statusClass.toLowerCase().includes("encerradas");
 
     const badgeClasse = isEmBreve ? "badge badge--breve" : "badge";
 
-    const logoHTML = logo
-      ? `<img src="${logo}" alt="${inst}" />`
-      : `<span style="background: ${cor}">${sigla}</span>`;
-
+    const logoHTML = `<img src="${logo}" alt="${inst}" />`;
     this.shadowRoot.innerHTML = `
       <link rel="stylesheet" href="../components/curso-card/curso-card.css" />
 
@@ -82,18 +100,22 @@ class DaenaCursoCard extends HTMLElement {
       <button type="button" class="btn-info" id="btn-detalhes">Acessar mais informações</button>
     `;
 
-    this.shadowRoot
-      .getElementById("btn-detalhes")
-      .addEventListener("click", () => {
+    const btnDetalhes = this.shadowRoot.getElementById("btn-detalhes");
+    if (btnDetalhes && !btnDetalhes.dataset.listenerAttached) {
+      btnDetalhes.dataset.listenerAttached = "true";
+      btnDetalhes.addEventListener("click", () => {
         this.dispatchEvent(
           new CustomEvent("abrir-modal-curso", {
-            detail: { id: Number(id), titulo },
+            detail: { id, titulo }, // Mantém o UUID como String
             bubbles: true,
             composed: true,
-          }),
+          })
         );
       });
+    }
   }
 }
 
-customElements.define("daena-curso-card", DaenaCursoCard);
+if (!customElements.get("daena-curso-card")) {
+  customElements.define("daena-curso-card", DaenaCursoCard);
+}
