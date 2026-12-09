@@ -93,9 +93,22 @@ main.conteudo {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
+  max-height: 11rem; /* Limita a altura para ~5 itens */
+  overflow-y: auto;  /* Habilita rolagem quando houver muitos itens */
+  padding-right: 0.35rem;
 }
 
-/* Por padrão, as opções ficam ocultas até serem pesquisadas ou marcadas */
+/* Estilização discreta da barra de rolagem */
+.checkbox-lista::-webkit-scrollbar {
+  width: 0.35rem;
+}
+
+.checkbox-lista::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 999rem;
+}
+
+/* Por padrão, as opções ficam ocultas até clicar na busca ou marcar */
 .checkbox-lista label {
   display: none;
   align-items: center;
@@ -105,6 +118,10 @@ main.conteudo {
   cursor: pointer;
 }
 
+/* Classe controlada pelo JS para exibir itens ao clicar, buscar ou fixar */
+.checkbox-lista label.visivel {
+  display: flex;
+}
 /* Classe controlada pelo JS para exibir itens buscados ou fixados */
 .checkbox-lista label.visivel {
   display: flex;
@@ -201,4 +218,39 @@ main.conteudo {
   .cursos-grid {
     grid-template-columns: 1fr;
   }
+}
+.paginacao-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.btn-pagina {
+  background-color: #183494;
+  color: #ffffff;
+  border: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-pagina:hover:not(:disabled) {
+  background-color: var(--amarelo);
+  color: #000000;
+}
+
+.btn-pagina:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.paginacao-info {
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  font-weight: 500;
 }
