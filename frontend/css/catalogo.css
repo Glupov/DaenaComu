@@ -14,7 +14,7 @@ main.conteudo {
   align-items: start;
 }
 
-/* --- Barra laterla (Filtros) --- */
+/* --- Barra lateral (Filtros) --- */
 .filtros-sidebar {
   background-color: #183494;
   border-radius: 1.5rem;
@@ -37,6 +37,7 @@ main.conteudo {
 
 .btn-limpar {
   background: none;
+  border: none;
   color: var(--amarelo);
   font-size: 0.85rem;
   font-weight: 600;
@@ -60,14 +61,16 @@ main.conteudo {
 
 .filtro-titulo hr {
   flex: 1;
+  border: none;
   height: 0.06rem;
   background-color: rgba(255, 255, 255, 0.25);
 }
 
+/* --- Barra de busca e Checkboxes --- */
 .input-busca {
   background-color: #102366;
   border-radius: 999rem;
-  padding: 0.5rem 1rem;
+  padding: 0.55rem 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -75,8 +78,9 @@ main.conteudo {
 
 .input-busca input {
   background: none;
+  border: none;
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   width: 100%;
   outline: none;
 }
@@ -85,24 +89,25 @@ main.conteudo {
   color: #94a3b8;
 }
 
-.sub-label {
-  font-size: 0.72rem;
-  color: #cbd5e1;
-}
-
 .checkbox-lista {
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
 }
 
+/* Por padrão, as opções ficam ocultas até serem pesquisadas ou marcadas */
 .checkbox-lista label {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 0.6rem;
   font-size: 0.85rem;
   color: #e2e8f0;
   cursor: pointer;
+}
+
+/* Classe controlada pelo JS para exibir itens buscados ou fixados */
+.checkbox-lista label.visivel {
+  display: flex;
 }
 
 .checkbox-lista input[type="checkbox"] {
@@ -113,13 +118,24 @@ main.conteudo {
   border-radius: 0.3rem;
   cursor: pointer;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .checkbox-lista input[type="checkbox"]:checked {
   background-color: var(--amarelo);
 }
 
-/* --- Resultados e Cards --- */
+.checkbox-lista input[type="checkbox"]:checked::after {
+  content: "✔";
+  font-size: 0.75rem;
+  color: #000000;
+  font-weight: bold;
+}
+
+/* --- Resultados e Ordenação --- */
 .catalogo-resultados {
   display: flex;
   flex-direction: column;
@@ -142,22 +158,47 @@ main.conteudo {
   align-items: center;
   gap: 0.75rem;
   font-size: 0.85rem;
+  color: #ffffff;
 }
 
 .ordenar-box select {
   background-color: #183494;
   color: #ffffff;
-  padding: 0.5rem 1.2rem;
+  border: none;
+  padding: 0.6rem 2.2rem 0.6rem 1.2rem;
   border-radius: 999rem;
   font-size: 0.85rem;
   font-weight: 500;
   outline: none;
   cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23ffffff' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  background-size: 1rem;
+  transition: background-color 0.2s;
 }
 
-/* Grade de 2 colunas para os cards */
+.ordenar-box select:hover {
+  background-color: #1f42b8;
+}
+
+.ordenar-box select option {
+  background-color: #183494;
+  color: #ffffff;
+}
+
+/* --- Grade dos Cards --- */
 .cursos-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .cursos-grid {
+    grid-template-columns: 1fr;
+  }
 }
