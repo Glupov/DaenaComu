@@ -12,5 +12,6 @@ public record UsuarioResponse(
         String foto,
         String capaUrl,
         String bio,
-        LocalDate nascimento
+        LocalDate nascimento,
+        EnderecoResponse endereco
 ) {}

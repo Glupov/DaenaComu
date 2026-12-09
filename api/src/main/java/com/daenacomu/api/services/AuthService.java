@@ -5,6 +5,7 @@ import com.daenacomu.api.dto.requests.RegistroRequest;
 import com.daenacomu.api.dto.requests.LoginRequest;
 import com.daenacomu.api.dto.responses.LoginResponse;
 import com.daenacomu.api.dto.responses.UsuarioResponse;
+import com.daenacomu.api.mappers.EnderecoMapper;
 import com.daenacomu.api.mappers.UsuarioMapper;
 import com.daenacomu.api.models.UsuarioModel;
 import com.daenacomu.api.repositories.UsuarioRepository;
@@ -19,12 +20,14 @@ public class AuthService {
     private final UsuarioMapper usuarioMapper;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final EnderecoMapper enderecoMapper;
 
-    public AuthService(UsuarioRepository usuarioRepository, UsuarioMapper usuarioMapper, PasswordEncoder passwordEncoder, JwtService jwtService) {
+    public AuthService(UsuarioRepository usuarioRepository, UsuarioMapper usuarioMapper, PasswordEncoder passwordEncoder, JwtService jwtService, EnderecoMapper enderecoMapper) {
         this.usuarioRepository = usuarioRepository;
         this.usuarioMapper = usuarioMapper;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.enderecoMapper = enderecoMapper;
     }
 
     @Transactional
@@ -61,6 +64,7 @@ public class AuthService {
         usuario.setFoto(request.foto());
         usuario.setBio(request.bio());
         usuario.setCapaUrl(request.capaUrl());
+        enderecoMapper.atualizarEndereco(usuario.getEndereco(), request.endereco(), null);
 
         UsuarioModel salvo = usuarioRepository.save(usuario);
         return usuarioMapper.toUsuarioResponse(salvo);

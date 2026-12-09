@@ -1,12 +1,17 @@
 package com.daenacomu.api.models;
 
+import com.daenacomu.api.enums.ModalidadeCurso;
+import com.daenacomu.api.enums.StatusInscricaoCurso;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.UuidGenerator;
+import org.hibernate.type.SqlTypes;
 
-import java.util.Set;
+import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -35,15 +40,26 @@ public class CursoModel extends BaseModel{
     private String url;
 
     @Column(name = "requisitos", nullable = false)
-    private Double requisitos;
+    private String requisitos;
 
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(name = "modalidade", nullable = false)
-    private String modalidade;
+    private ModalidadeCurso modalidade;
 
-    @Column(name = "status_inscricao", nullable = false, columnDefinition = "RASCUNHO")
-    private String status;
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(name = "status_inscricao", nullable = false)
+    private StatusInscricaoCurso status;
 
+    @Column(name = "data_publicacao")
+    Instant dataPublicacao;
 
+    @Column(name = "prazo_inscricao")
+    private Instant prazoInscricao;
+
+    @Column(name = "carga_horaria_minutos")
+    private Integer cargaHoraria;
     @ManyToOne
     @JoinColumn(name = "instituicao_id", nullable = false)
     private InstituicaoModel instituicao;
@@ -52,21 +68,21 @@ public class CursoModel extends BaseModel{
     @JoinColumn(name = "unidade_id")
     private UnidadeModel unidade;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    @JoinTable(name = "cursos_areas",
+    @ManyToMany()
+    @JoinTable(name = "areas_cursos",
             joinColumns = @JoinColumn(name = "curso_id"),
             inverseJoinColumns = @JoinColumn(name = "area_id")
     )
-    private Set<AreaModel> areas;
+    private List<AreaModel> areas;
 
     @ManyToMany(mappedBy = "cursos")
-    private Set<CarreiraModel> carreiras;
+    private List<CarreiraModel> carreiras;
 
     @OneToMany(mappedBy = "curso")
-    private Set<ConteudoModel> conteudos;
+    private List<ConteudoModel> conteudos;
 
     @OneToMany(mappedBy = "curso")
-    private Set<AvaliacaoModel> avaliacoes;
+    private List<AvaliacaoModel> avaliacoes;
 
 
 

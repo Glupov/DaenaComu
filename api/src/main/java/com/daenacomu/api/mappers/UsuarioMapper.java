@@ -7,6 +7,12 @@ import org.springframework.stereotype.Component;
 @Component
 public class UsuarioMapper {
 
+    private final EnderecoMapper enderecoMapper;
+
+    public UsuarioMapper(EnderecoMapper enderecoMapper) {
+        this.enderecoMapper = enderecoMapper;
+    }
+
     public UsuarioModel cadastroRequestToEntity(RegistroRequest novoUsuario, String senha) {
         UsuarioModel usuario = new UsuarioModel();
         usuario.setNome(novoUsuario.nome());
@@ -15,17 +21,18 @@ public class UsuarioMapper {
         return usuario;
     }
 
-    public UsuarioResponse toUsuarioResponse(UsuarioModel u) {
+    public UsuarioResponse toUsuarioResponse(UsuarioModel usuario) {
         return new UsuarioResponse(
-                u.getId(),
-                u.getNome(),
-                u.getNome_social(),
-                u.getPronomes(),
-                u.getEmail(),
-                u.getFoto(),
-                u.getCapaUrl(),
-                u.getBio(),
-                u.getNascimento()
+                usuario.getId(),
+                usuario.getNome(),
+                usuario.getNome_social(),
+                usuario.getPronomes(),
+                usuario.getEmail(),
+                usuario.getFoto(),
+                usuario.getCapaUrl(),
+                usuario.getBio(),
+                usuario.getNascimento(),
+                enderecoMapper.entityToResponse(usuario.getEndereco())
         );
     }
 }
