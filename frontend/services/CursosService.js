@@ -9,6 +9,23 @@ async function tratarResponse(response) {
     throw new Error(data.message || 'Erro na requisição');
   }
 }
+export async function criarCurso(dadosCurso) {
+  try {
+    const response = await fetch(`${API_URL}/api/v1/cursos`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+        // Se precisar de token:
+        // 'Authorization': `Bearer ${localStorage.getItem('token')}`
+      },
+      body: JSON.stringify(dadosCurso)
+    });
+
+    return await tratarResponse(response);
+  } catch (error) {
+    return { ok: false, message: error.message };
+  }
+}
 
 
 export async function listarCursos(filtros = {}) {

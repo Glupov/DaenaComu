@@ -11,9 +11,25 @@ document.addEventListener("DOMContentLoaded", async () => {
   const selectOrdenar = document.getElementById("select-ordenar");
   const btnLimpar = document.querySelector(".btn-limpar");
   const paginacaoContainer = document.getElementById("paginacao-cursos");
+  const modalDetalhes = document.getElementById("modal-detalhes-curso");
 
   let paginaAtual = 0;
 
+  document.addEventListener("abrir-modal-curso", (e) => {
+    const { id } = e.detail;
+    if (id && modalDetalhes) {
+      modalDetalhes.abrir(id);
+    }
+  });
+  window.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const cursoIdUrl = params.get("cursoId");
+
+    if (cursoIdUrl && modalDetalhes) {
+      modalDetalhes.abrir(cursoIdUrl);
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  });
   function preencherCheckboxes(containerId, itens) {
     const container = document.getElementById(containerId);
     if (!container || !Array.isArray(itens)) return;

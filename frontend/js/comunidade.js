@@ -1,6 +1,10 @@
 import "../components/header/header.js";
 import { ComunidadeService } from "../services/ComunidadeService.js";
-
+import "../components/postagemFormModal/postagemFormModal.js"
+function isImagemValida(url) {
+  if (!url || typeof url !== "string") return false;
+  return url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:image/");
+}
 function formatarHorario(dataIso) {
   if (!dataIso) {
     return new Date().toLocaleTimeString("pt-BR", {
@@ -17,6 +21,8 @@ function formatarHorario(dataIso) {
 
 let postagens = [];
 let imagensSelecionadas = [];
+let cursoSelecionado = { cursoId: null, novoCurso: null };
+const modalCurso = document.getElementById("modal-curso");
 
 const form = document.getElementById("form-postagem");
 const listaEl = document.getElementById("lista-postagens");
@@ -26,6 +32,7 @@ const inputLink = document.getElementById("input-link");
 const inputFoto = document.getElementById("input-foto");
 const previewFotosEl = document.getElementById("preview-fotos-selecionadas");
 const selectOrdenar = document.getElementById("ordenar");
+const previewCursoEl = document.getElementById("curso-vinculado-preview");
 
 // Carrega as postagens reais do back-end ao abrir a página
 async function carregarFeed() {
@@ -41,7 +48,10 @@ async function carregarFeed() {
       tag: item.categoria || "Geral",
       texto: item.conteudo || "",
       link: item.link || "",
-      imagens: item.imagemUrl ? [item.imagemUrl] : (item.imagens || []),
+      imagens: isImagemValida(item.imagemUrl)
+        ? [item.imagemUrl]
+        : (item.imagens || []).filter(isImagemValida),
+      curso: item.curso || null,
       curtidas: item.totalCurtidas ?? 0,
       curtidoPorMim: item.curtidoPeloUsuario || false,
       comentarios: (item.comentarios || []).map((c) => ({
@@ -144,9 +154,31 @@ if (previewFotosEl) {
 }
 
 const btnListarCursos = document.getElementById("btn-listar-cursos");
-if (btnListarCursos) {
+if (btnListarCursos && modalCurso) {
   btnListarCursos.addEventListener("click", () => {
-    window.location.href = "./cadastrar-curso.html";
+    modalCurso.abrir();
+  });
+
+  modalCurso.addEventListener("curso-vinculado", (e) => {
+    const { cursoId, novoCurso, nomeExibicao } = e.detail;
+    cursoSelecionado = { cursoId, novoCurso };
+
+    if (nomeExibicao && previewCursoEl && camposExtras) {
+      camposExtras.hidden = false;
+      previewCursoEl.hidden = false;
+      previewCursoEl.innerHTML = `
+      <div class="curso-selecionado-chip">
+        <span>📚 Curso vinculado: <strong>${nomeExibicao}</strong></span>
+        <button type="button" id="btn-remover-curso" title="Remover curso">✕</button>
+      </div>
+    `;
+
+      document.getElementById("btn-remover-curso").addEventListener("click", () => {
+        cursoSelecionado = { cursoId: null, novoCurso: null };
+        previewCursoEl.hidden = true;
+        previewCursoEl.innerHTML = "";
+      });
+    }
   });
 }
 
@@ -172,12 +204,17 @@ if (form) {
     try {
       await ComunidadeService.criarPostagem({
         conteudo: texto,
-        tag,
-        link,
+        categoria: tag !== "Geral" ? tag.toUpperCase() : "DUVIDA",
+        imagemUrl: link || null,
+        cursoId: cursoSelecionado.cursoId,
+        novoCurso: cursoSelecionado.novoCurso,
       });
 
       form.reset();
       imagensSelecionadas = [];
+      cursoSelecionado = { cursoId: null, novoCurso: null };
+      if (btnListarCursos) btnListarCursos.textContent = "📚 Listar cursos";
+
       renderizarPreviewFotos();
       if (inputTag) inputTag.hidden = true;
       if (inputLink) inputLink.hidden = true;
@@ -188,6 +225,7 @@ if (form) {
       alert("Erro ao publicar! Verifique se você está logado.");
       console.error(erro);
     }
+
   });
 }
 
@@ -251,13 +289,25 @@ function renderizarPosts() {
           <span>${post.cargo} | <strong class="tag-curso">Tag: ${post.tag}</strong></span>
         </div>
       </div>
-
       <div class="post-conteudo" id="conteudo-${post.id}">
         ${paragrafos}
         ${galeriaHTML}
         ${
-          post.link
-            ? `<a href="${post.link}" target="_blank" class="post-link-preview">
+      post.curso
+        ? `<a href="./catalogo_cursos.html?cursoId=${post.curso.id}" class="post-curso-card" style="text-decoration: none;">
+        <span class="curso-badge">📚 Curso Relacionado</span>
+        <div class="curso-detalhes">
+          <strong>${post.curso.nome}</strong>
+          ${post.curso.instituicao?.nome ? `<span> • ${post.curso.instituicao.nome}</span>` : ""}
+          ${post.curso.modalidade ? `<small> (${post.curso.modalidade})</small>` : ""}
+        </div>
+      </a>`
+        : ""
+    }
+
+        ${
+      post.link
+        ? `<a href="${post.link}" target="_blank" class="post-link-preview">
                 <div class="preview-icone">🔗</div>
                 <div class="preview-info">
                   <strong>Link compartilhado</strong>
@@ -265,8 +315,8 @@ function renderizarPosts() {
                 </div>
                 <span class="preview-mais">+</span>
               </a>`
-            : ""
-        }
+        : ""
+    }
       </div>
 
       <div class="post-rodape">

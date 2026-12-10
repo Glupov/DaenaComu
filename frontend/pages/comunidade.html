@@ -17,6 +17,7 @@
     <!-- CSS Global + Home -->
     <link rel="stylesheet" href="../css/global.css" />
     <link rel="stylesheet" href="../css/comunidade.css" />
+    <link rel="stylesheet" href="../components/postagemFormModal/postagemFormModal.css" />
   </head>
 
   <body>
@@ -122,6 +123,8 @@
                 class="preview-fotos-grid"
                 hidden
               ></div>
+              <div id="curso-vinculado-preview" hidden></div>
+
             </div>
 
             <div class="linha-botoes">
@@ -185,8 +188,10 @@
             <img src="../img/img3Comu.svg" alt="Banner 3" />
           </div>
         </aside>
+        <postagem-form-modal id="modal-curso"></postagem-form-modal>
       </main>
     </div>
   </body>
+  <script src="../components/postagemFormModal/postagemFormModal.js" type="module"></script>
   <script src="../js/comunidade.js" type="module"></script>
 </html>
