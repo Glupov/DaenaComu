@@ -31,22 +31,24 @@ const selectOrdenar = document.getElementById("ordenar");
 async function carregarFeed() {
   try {
     const dadosApi = await ComunidadeService.listarPostagens();
-    postagens = dadosApi.map((item) => ({
+    const lista = Array.isArray(dadosApi) ? dadosApi : (dadosApi.result || []);
+
+    postagens = lista.map((item) => ({
       id: String(item.id),
-      autor: item.autorNome || item.usuario?.nome || "Usuário DaenaComu",
-      cargo: item.autorCargo || "Estudante",
-      avatar: item.autorAvatar || "../img/avatar-padrao.svg",
-      tag: item.tag || "Geral",
-      texto: item.conteudo || item.texto || "",
+      autor: item.usuario?.nomeSocial || item.usuario?.nome || "Usuário DaenaComu",
+      cargo: "Estudante",
+      avatar: item.usuario?.foto || "../img/avatar-padrao.svg",
+      tag: item.categoria || "Geral",
+      texto: item.conteudo || "",
       link: item.link || "",
-      imagens: item.imagens || [],
-      curtidas: item.quantidadeCurtidas ?? item.curtidas ?? 0,
+      imagens: item.imagemUrl ? [item.imagemUrl] : (item.imagens || []),
+      curtidas: item.totalCurtidas ?? 0,
       curtidoPorMim: item.curtidoPeloUsuario || false,
       comentarios: (item.comentarios || []).map((c) => ({
         id: String(c.id),
-        autor: c.autorNome || c.usuario?.nome || "Usuário",
-        texto: c.conteudo || c.texto || "",
-        tempo: formatarHorario(c.criadoEm || c.dataCriacao),
+        autor: c.usuario?.nomeSocial || c.usuario?.nome || "Usuário",
+        texto: c.texto || "",
+        tempo: formatarHorario(c.criadoEm),
       })),
       comentariosAbertos: false,
       criadoEm: new Date(
