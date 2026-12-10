@@ -1,0 +1,192 @@
+<!doctype html>
+<html class="no-js" lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DaenaComu - Login</title>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS Global + Home -->
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/comunidade.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <daena-header></daena-header>
+
+      <main>
+        <!-- COLUNA ESQUERDA -->
+        <aside class="esquerda">
+          <img
+            src="../img/figuraComu.svg"
+            alt="uma pessoa acessando mensagens de uma comunidade pelo notebook"
+          />
+
+          <section class="perfil">
+            <div class="topo-perfil">
+              <img
+                src="../img/avatar-padrao.svg"
+                alt="Marina Sena"
+                class="avatar"
+              />
+              <h3>Marina Sena</h3>
+            </div>
+            <div class="info-perfil">
+              <p>
+                Análise de Dados · Produtos &amp; BI<br />SQL • Power BI •
+                Databricks
+              </p>
+              <span>| São Paulo, São Paulo</span>
+            </div>
+            <a href="#" class="btn-perfil">Acessar Perfil</a>
+          </section>
+
+          <section class="regrasComu">
+            <h4>Regras da comunidade</h4>
+            <ul class="lista-regras">
+              <li>Respeite todas as pessoas.</li>
+              <li>Não compartilhe dados pessoais.</li>
+              <li>Avalie cursos na página do curso.</li>
+              <li>Denuncie o que for ofensivo.</li>
+            </ul>
+          </section>
+
+          <section class="apoio">
+            <h4>Quer Apoiar o nosso projeto?</h4>
+            <p>
+              A DaenaComu só é 100% gratuita porque existe uma rede de pessoas
+              que acredita na educação.
+            </p>
+            <p>
+              Você pode ajudar o nosso projeto de três maneiras: fazendo uma
+              <strong>doação livre</strong> quando quiser, se tornando um
+              <strong>apoiador mensal</strong> ou
+              <strong>patrocinador</strong> para ajudar a manter e expandir a
+              plataforma.
+            </p>
+            <p><strong>Cada gesto faz toda a diferença!</strong></p>
+          </section>
+        </aside>
+
+        <!-- COLUNA CENTRAL -->
+        <section class="centro">
+          <h2 class="titulo-centro">Começar Publicação</h2>
+
+          <form class="criar-post" id="form-postagem">
+            <div class="linha-input">
+              <img
+                src="../img/avatar-padrao.svg"
+                alt="Marina Sena"
+                class="avatar-mini"
+              />
+              <textarea
+                id="texto-postagem"
+                rows="2"
+                placeholder="Compartilhe suas dúvidas, recomendações e muito mais..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="campos-extras" id="campos-extras" hidden>
+              <input
+                type="text"
+                id="input-tag"
+                placeholder="Digite uma tag (ex: Negócios, Tecnologia)"
+                hidden
+              />
+              <input
+                type="url"
+                id="input-link"
+                placeholder="Cole o link do curso ou site (https://...)"
+                hidden
+              />
+              <input
+                type="file"
+                id="input-foto"
+                accept="image/*"
+                multiple
+                hidden
+              />
+              <!-- Prévia das imagens selecionadas antes de publicar -->
+              <div
+                id="preview-fotos-selecionadas"
+                class="preview-fotos-grid"
+                hidden
+              ></div>
+            </div>
+
+            <div class="linha-botoes">
+              <button type="button" id="btn-foto">🖼️ Foto</button>
+              <button type="button" id="btn-tags">🏷️ Tags</button>
+              <button type="button" id="btn-link">🔗 Link</button>
+              <button type="button" id="btn-listar-cursos">
+                📚 Listar cursos
+              </button>
+              <button type="submit" class="btn-publicar" id="btn-publicar">
+                Publicar
+              </button>
+            </div>
+          </form>
+
+          <div class="filtro">
+            <label for="ordenar">Ordenar por:</label>
+            <select id="ordenar">
+              <option value="recentes">Mais recentes</option>
+              <option value="curtidos">Mais curtidos</option>
+            </select>
+          </div>
+
+          <div id="lista-postagens"></div>
+        </section>
+
+        <!-- COLUNA DIREITA -->
+        <aside class="direita">
+          <section class="card-direita">
+            <h4>Assuntos em alta</h4>
+            <ul class="lista-assuntos">
+              <li>
+                <a href="#">Quais os melhores métodos de aprendizagem?</a>
+              </li>
+              <li><a href="#">Melhores lugares para estudar</a></li>
+              <li><a href="#">Driblar a preguiça</a></li>
+            </ul>
+          </section>
+
+          <section class="card-direita">
+            <h4>Tags em alta</h4>
+            <div class="lista-tags">
+              <a href="#" class="badge tag-amarela">#TransiçãoDeCarreira</a>
+              <a href="#" class="badge tag-rosa">#Figma</a>
+              <a href="#" class="badge tag-azul">#VagasDev</a>
+              <a href="#" class="badge tag-verde">#Excel</a>
+            </div>
+          </section>
+
+          <section class="card-direita">
+            <h4>Cursos em Alta</h4>
+            <div class="lista-tags">
+              <a href="#" class="badge tag-verde">Plataforma Proa</a>
+              <a href="#" class="badge tag-rosa">Publicidade digital</a>
+            </div>
+          </section>
+
+          <div class="banners-direita">
+            <img src="../img/img1Comu.svg" alt="Banner 1" />
+            <img src="../img/img2Comu.svg" alt="Banner 2" />
+            <img src="../img/img3Comu.svg" alt="Banner 3" />
+          </div>
+        </aside>
+      </main>
+    </div>
+  </body>
+  <script src="../js/comunidade.js" type="module"></script>
+</html>
