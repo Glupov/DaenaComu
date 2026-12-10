@@ -1,0 +1,368 @@
+/* ===== MODAL DETALHES DO CURSO (Largura total e cores do Figma) ===== */
+.fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 13, 51, 0.72);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 990;
+}
+
+.fundo.aberto {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.painel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 92vh;
+  background: var(--azulEscuro, #071a61);
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  border-radius: 24px 24px 0 0;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 991;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.45);
+}
+
+.painel.aberto {
+  transform: translateY(0);
+}
+
+/* Barra superior clara com a área e o botão de fechar */
+.painel-barra {
+  width: 100%;
+  background: #e9edf7;
+  color: var(--azulEscuro, #071a61);
+  border: 0;
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.painel-barra:hover {
+  background: #dce3f5;
+}
+
+.painel-rolagem {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.m-dentro {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 28px 32px 44px;
+}
+
+.migalha {
+  font-size: 12px;
+  color: #9fb0e8;
+  margin-bottom: 20px;
+}
+
+/* Cabeçalho do curso */
+.m-cabeca {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.m-cabeca .circulo {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--azulEscuro, #071a61);
+  font-weight: 800;
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.m-cabeca small {
+  color: #c3cdf0;
+  font-size: 13px;
+}
+
+.m-cabeca h2 {
+  margin: 4px 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.m-meta {
+  font-size: 13px;
+  color: #c3cdf0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.m-meta .badge {
+  background: #d9f3df;
+  color: #1d7a3a;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 99px;
+}
+
+/* Corpo em 2 colunas */
+.m-corpo {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 32px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.m-corpo h4 {
+  margin: 24px 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.m-corpo h4:first-child {
+  margin-top: 0;
+}
+
+.m-corpo p,
+.m-corpo li {
+  font-size: 14px;
+  color: #d6ddf7;
+  line-height: 1.7;
+}
+
+.m-corpo ul {
+  padding-left: 20px;
+}
+
+/* Caixas azuis (Requisitos e Informações) */
+.caixas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.caixa {
+  background: var(--azul, #2947b6);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.caixa small {
+  display: block;
+  color: var(--amarelo, #ffad41);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.caixa b {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Card lateral "Participe deste curso" */
+.participe {
+  background: var(--azul, #2947b6);
+  border-radius: 14px;
+  padding: 20px;
+  position: sticky;
+  top: 16px;
+}
+
+.participe b {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.participe small {
+  display: block;
+  color: #c3cdf0;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.participe .amarelo {
+  display: block;
+  width: 100%;
+  padding: 11px 16px;
+  margin-bottom: 10px;
+  background: var(--amarelo, #ffad41);
+  color: var(--azulMaisEscuro, #030d33);
+  border: 0;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.participe .amarelo:hover {
+  filter: brightness(1.06);
+}
+
+.participe .contorno {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #9fb0e8;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Seção de Avaliações (Faixa Azul mais clara igual ao Figma) */
+.avaliacoes {
+  background: var(--azul, #2947b6);
+  padding: 36px 0;
+}
+
+.avaliacoes h3,
+.semelhantes h3 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.av-grade {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 24px;
+}
+
+.media {
+  background: var(--azulEscuro, #071a61);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.media big {
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.estrelas {
+  color: var(--amarelo, #ffad41);
+  letter-spacing: 2px;
+}
+
+.linha-barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.linha-barra i {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.linha-barra i span {
+  display: block;
+  height: 100%;
+  background: var(--amarelo, #ffad41);
+}
+
+.avalie {
+  background: var(--azulEscuro, #071a61);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.avalie textarea {
+  width: 100%;
+  height: 75px;
+  border-radius: 10px;
+  border: 0;
+  padding: 12px;
+  margin: 10px 0;
+  background: #ffffff;
+  color: var(--azulMaisEscuro, #030d33);
+  font-family: "Inter", sans-serif;
+}
+
+.avalie .amarelo {
+  padding: 9px 22px;
+  float: right;
+  background: var(--amarelo, #ffad41);
+  color: var(--azulMaisEscuro, #030d33);
+  border-radius: 99px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.avalie::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.comentario {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 14px 0;
+  font-size: 13px;
+}
+
+.comentario p {
+  margin: 6px 0 0;
+  color: #d6ddf7;
+}
+
+/* Seção Cursos Semelhantes */
+.semelhantes {
+  padding: 36px 0 20px;
+}
+
+.semelhantes .grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .m-corpo,
+  .av-grade,
+  .semelhantes .grade {
+    grid-template-columns: 1fr;
+  }
+  .caixas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
