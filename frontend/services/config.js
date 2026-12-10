@@ -4,4 +4,4 @@ const isLocal =
 
 export const API_URL = isLocal
   ? 'http://localhost:8080'
-  : 'https://api-dev-no9h.onrender.com';
+  : 'https://api-prod-wvuv.onrender.com';

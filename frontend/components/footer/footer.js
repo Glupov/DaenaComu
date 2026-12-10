@@ -19,7 +19,7 @@ class DaenaFooter extends HTMLElement {
             <li><a href="${base}index.html#section6">Sobre nós</a></li>
             <li><a href="${base}pages/catalogo_cursos.html">Catálogo de cursos</a></li>
             <li><a href="${base}pages/comunidade.html">Comunidade</a></li>
-            <li><a href="${base}pages/apoiar.html">Como apoiar</a></li>
+            <li><a href="${base}index.html#section7">Como apoiar</a></li>
           </ul>
 
           <div class="rodape-contato">

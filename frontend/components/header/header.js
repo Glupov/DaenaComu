@@ -17,7 +17,7 @@ class DaenaHeader extends HTMLElement {
         <nav>
           <a class="link" href="${base}pages/catalogo_cursos.html">CURSOS</a>
           <a class="link" href="${base}pages/comunidade.html">COMUNIDADE</a>
-          <a class="link" href="${base}pages/apoiar.html">COMO APOIAR</a>
+          <a class="link" href="${base}index.html#section7">COMO APOIAR</a>
           <a class="link" href="${base}index.html#section6">SOBRE NÓS</a>
           <a class="botao" href="${base}pages/login.html" id="login">LOGIN</a>
         </nav>
