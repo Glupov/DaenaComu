@@ -1,0 +1,130 @@
+<!doctype html>
+<html class="no-js" lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DaenaComu - Login</title>
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS Global + Home -->
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/login.css" />
+
+
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../icon.png" />
+</head>
+
+<body>
+<div class="container">
+  <daena-header></daena-header>
+  <main>
+    <section class="esquerda">
+      <h1>Faça Parte da<br> DaenaComu.</h1>
+      <p>Cursos gratuitos de todo o Brasil e<br> uma comunidade que aprende junto.</p>
+    </section>
+    <section class="direita">
+      <div class="forms-wrapper">
+        <div id="selecaoLogin">
+          <button type="button" class="active" id="entrarBtn">Entrar</button>
+          <button type="button" id="cadastrarBtn">Cadastrar</button>
+        </div>
+        <div class="forms-container">
+          <form id="entrar" class="active-form" action="" method="post">
+            <div class="apresentacaoLogin">
+              <h3>Bem-vindo(a) de volta!</h3>
+              <h5>Entre para continuar de onde parou.</h5>
+            </div>
+
+            <div class="inputBox">
+              <label for="loginEmail">E-mail</label>
+              <input id="loginEmail" type="email" name="email" placeholder="E-mail" required />
+            </div>
+            <div class="inputBox">
+              <label for="loginSenha">Senha</label>
+              <input id="loginSenha" type="password" name="senha" placeholder="Senha" required />
+            </div>
+            <div class="login-options">
+              <div class="checkbox-group">
+                <input type="checkbox" id="manterConexao" name="manterConectado" />
+                <label for="manterConexao">Manter conectado</label>
+              </div>
+              <a href="#" id="linkEsqueciSenha">Esqueci minha senha</a>
+            </div>
+            <button type="submit" class="btn-submit">Entrar</button>
+            <div class="criarConta">
+              <p>Ainda não tem conta? <a href="#" id="linkIrCadastro">Criar Conta</a></p>
+            </div>
+          </form>
+
+          <form id="cadastrar" action="" method="post">
+            <div class="apresentacaoLogin">
+              <h3>Crie sua conta!</h3>
+              <h5>Junte-se à comunidade DaenaComu.</h5>
+            </div>
+
+            <div class="inputBox">
+              <label for="cadastroNome">Nome</label>
+              <input id="cadastroNome" type="text" name="nome" placeholder="Nome" required />
+            </div>
+            <div class="inputBox">
+              <label for="cadastroEmail">E-mail</label>
+              <input id="cadastroEmail" type="email" name="email" placeholder="E-mail" required />
+            </div>
+            <div class="inputBox">
+              <label for="cadastroSenha">Senha</label>
+              <input id="cadastroSenha" type="password" name="senha" placeholder="Senha" required />
+            </div>
+            <div class="inputBox">
+              <label for="confirmarSenhaCampo">Confirmar Senha</label>
+              <input id="confirmarSenhaCampo" type="password" name="confirmarSenha" placeholder="Confirmar Senha" required />
+            </div>
+
+            <div class="termos-box">
+              <input type="checkbox" id="termos" name="termos" required />
+              <label for="termos">Li e aceito os <a href="#">termos de uso</a></label>
+            </div>
+
+            <button type="submit" class="btn-submit">Cadastrar</button>
+          </form>
+          <form id="recuperar" action="" method="post">
+            <div class="apresentacaoLogin">
+              <h3>Recuperar senha</h3>
+              <h5>Informe seu e-mail e enviaremos um link para criar uma nova senha.</h5>
+            </div>
+
+            <div class="inputBox">
+              <label for="recuperarEmail">E-mail</label>
+              <input id="recuperarEmail" type="email" name="email" placeholder="Seu e-mail" required />
+            </div>
+
+            <button type="submit" class="btn-submit">Enviar link</button>
+
+            <div class="criarConta">
+              <p><a href="#" id="linkVoltarLogin">Voltar para o login</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <daena-footer></daena-footer>
+
+</div>
+<!-- Script dos Web Components -->
+<script src="../components/header/header.js"></script>
+<script src="../components/footer/footer.js"></script>
+
+<script src="../js/login.js" type="module"></script>
+</body>
+</html>

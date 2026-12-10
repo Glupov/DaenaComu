@@ -1,0 +1,296 @@
+main {
+  min-height: 48rem;
+  background: #0b1437 radial-gradient(
+    circle at 50% 45%,
+    #2947B6 0%,
+    #071A61 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  color: #ffffff;
+  gap: 1.5rem;
+}
+
+/* Barra de Progresso Superior */
+.caixaEtapas {
+  width: 100%;
+  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.LabelsEtapas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+}
+
+.step-item.active {
+  color: #ffffff;
+}
+
+.step-num {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.step-item.active .step-num {
+  background-color: #ffffff;
+  color: #071A61;
+}
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 50%;
+  height: 100%;
+  background-color: var(--amarelo, #F5A623);
+  transition: width 0.4s ease;
+}
+
+/* Cartão Azul Central */
+.card-perfil {
+  width: 100%;
+  max-width: 44rem;
+  background-color: #1E44A8;
+  border-radius: 1.5rem;
+  padding: 2.5rem 3rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.step-panel {
+  display: none;
+  flex-direction: column;
+  gap: 1.1rem;
+  animation: fadeSlide 0.35s ease;
+}
+
+.step-panel.active-step {
+  display: flex;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.step-tag {
+  font-size: 0.75rem;
+  color: #BCDBDF;
+}
+
+.step-panel h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.step-desc {
+  font-size: 0.85rem;
+  color: #E0E7FF;
+  margin-bottom: 0.5rem;
+}
+
+/* Upload de Foto */
+.foto-area {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0.5rem 0;
+}
+
+.avatar-circle {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background-color: #8CA3C0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.foto-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.foto-controls small {
+  font-size: 0.7rem;
+  color: #BCDBDF;
+}
+
+/* Inputs e Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.inputBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.inputBox label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.inputBox input,
+.inputBox select,
+.inputBox textarea {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.5rem;
+  border: none;
+  background-color: #ffffff;
+  color: #333333;
+  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  width: 100%;
+}
+
+.inputBox textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+.hint-right {
+  align-self: flex-end;
+  font-size: 0.7rem;
+  color: #BCDBDF;
+}
+
+/* Botões */
+.actions-bar {
+  display: flex;
+  margin-top: 1rem;
+}
+
+.actions-bar.right {
+  justify-content: flex-end;
+}
+
+.actions-bar.between {
+  justify-content: space-between;
+}
+
+.btn-amarelo,
+.btn-amarelo-sm,
+.btn-claro {
+  border: none;
+  border-radius: 2rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 0.2s ease;
+}
+
+.btn-amarelo {
+  background-color: var(--amarelo, #F5A623);
+  color: #071A61;
+  padding: 0.7rem 2rem;
+  font-size: 0.9rem;
+}
+
+.btn-amarelo-sm {
+  background-color: var(--amarelo, #F5A623);
+  color: #071A61;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.btn-claro {
+  background-color: #BCDBDF;
+  color: #071A61;
+  padding: 0.7rem 2rem;
+  font-size: 0.9rem;
+}
+
+.btn-amarelo:hover,
+.btn-amarelo-sm:hover,
+.btn-claro:hover {
+  filter: brightness(1.08);
+}
+
+/* Tela Final "Tudo Pronto" */
+.check-badge {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #1E44A8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 600px) {
+  .card-perfil {
+    padding: 1.75rem 1.25rem;
+    border-radius: 1.25rem;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .foto-area {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .foto-controls {
+    align-items: center;
+  }
+}

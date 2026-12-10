@@ -1,0 +1,185 @@
+.daena-modal {
+  border: none;
+  border-radius: 28px;
+  background-color: #2448C1;
+  color: #FFFFFF;
+  width: min(640px, 92vw);
+  max-height: 88vh;
+  padding: 0;
+  margin: auto;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.daena-modal::backdrop {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(3px);
+}
+
+.daena-modal-form {
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+}
+
+.daena-modal .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 36px 12px;
+}
+
+.daena-modal .modal-title {
+  color: #FFA826;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.daena-modal .closeModal {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.daena-modal .closeModal:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.daena-modal .modal-body {
+  padding: 12px 36px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.daena-modal .checkbox-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 12px 16px;
+  border-radius: 12px;
+}
+
+.daena-modal .checkbox-toggle input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #FFA826;
+  cursor: pointer;
+}
+
+.daena-modal .grid-campos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 20px;
+}
+
+.daena-modal .campo-full {
+  grid-column: 1 / -1;
+}
+
+.daena-modal .subtitulo-secao {
+  color: #FFA826;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+
+.daena-modal label:not(.checkbox-toggle) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.daena-modal input[type="text"],
+.daena-modal input[type="url"],
+.daena-modal input[type="number"],
+.daena-modal input[type="datetime-local"],
+.daena-modal select,
+.daena-modal textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #FFFFFF;
+  color: #1E293B;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: box-shadow 0.2s;
+}
+
+.daena-modal input::placeholder,
+.daena-modal textarea::placeholder {
+  color: #94A3B8;
+}
+
+.daena-modal input:focus,
+.daena-modal select:focus,
+.daena-modal textarea:focus {
+  box-shadow: 0 0 0 3px rgba(255, 168, 38, 0.55);
+}
+
+.daena-modal .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 36px 28px;
+  background-color: #2448C1;
+}
+
+.daena-modal .btn-cancelar,
+.daena-modal .btn-salvar {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 34px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0F172A;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.2s;
+}
+
+.daena-modal .btn-cancelar {
+  background-color: #C7E8E5;
+}
+
+.daena-modal .btn-salvar {
+  background-color: #FFA826;
+}
+
+.daena-modal .btn-cancelar:hover,
+.daena-modal .btn-salvar:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 560px) {
+  .daena-modal .grid-campos {
+    grid-template-columns: 1fr;
+  }
+  .daena-modal .modal-header,
+  .daena-modal .modal-body,
+  .daena-modal .modal-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

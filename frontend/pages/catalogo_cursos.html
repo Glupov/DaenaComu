@@ -1,0 +1,191 @@
+<!doctype html>
+
+<html class="no-js" lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>DaenaComu - Catálogo de Cursos</title>
+
+    <!-- Fontes -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="../css/global.css" />
+
+    <link rel="stylesheet" href="../css/catalogo.css" />
+    <link rel="stylesheet" href="../components/cursoDetalhesModal/cursoDetalhesModal.css" />
+
+
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../icon.png" />
+
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Cabeçalho + Faixa Azul -->
+
+      <daena-header></daena-header>
+
+      <!-- Conteúdo da página -->
+
+      <main class="conteudo">
+        <div class="catalogo-wrapper">
+          <!-- Filtros -->
+          <aside class="filtros-sidebar">
+            <div class="filtros-header">
+              <h2>Filtros</h2>
+              <button type="button" class="btn-limpar">Limpar</button>
+            </div>
+
+            <!-- Filtro: Área -->
+            <div class="filtro-grupo">
+              <div class="filtro-titulo">
+                <span>Área</span>
+                <hr />
+              </div>
+              <div class="input-busca">
+                <input
+                  type="text"
+                  id="busca-area"
+                  placeholder="Busque por área..."
+                  data-target="lista-area"
+                />
+                <span>🔍</span>
+              </div>
+              <div class="checkbox-lista" id="lista-area"></div>
+            </div>
+
+
+            <!-- Filtro: Formato -->
+            <div class="filtro-grupo">
+              <div class="filtro-titulo">
+                <span>Formato</span>
+                <hr />
+              </div>
+              <div class="input-busca">
+                <input
+                  type="text"
+                  id="busca-formato"
+                  placeholder="Busque por formato..."
+                  data-target="lista-formato"
+                />
+                <span>🔍</span>
+              </div>
+              <div class="checkbox-lista" id="lista-formato">
+                <label><input type="checkbox" value="ONLINE" /> Online</label>
+                <label><input type="checkbox" value="HIBRIDO" /> Híbrido</label>
+                <label><input type="checkbox" value="PRESENCIAL" /> Presencial</label>
+              </div>
+
+            </div>
+
+            <!-- Filtro: Estado -->
+            <div class="filtro-grupo">
+              <div class="filtro-titulo">
+                <span>Estado</span>
+                <hr />
+              </div>
+              <div class="input-busca">
+                <input
+                  type="text"
+                  id="busca-estado"
+                  placeholder="Busque por Estado..."
+                  data-target="lista-estado"
+                />
+                <span>🔍</span>
+              </div>
+              <div class="checkbox-lista" id="lista-estado"></div>
+
+            </div>
+
+            <!-- Filtro: Inscrição -->
+            <div class="filtro-grupo">
+              <div class="filtro-titulo">
+                <span>Inscrição</span>
+                <hr />
+              </div>
+              <div class="input-busca">
+                <input
+                  type="text"
+                  id="busca-inscricao"
+                  placeholder="Busque por status..."
+                  data-target="lista-inscricao"
+                />
+                <span>🔍</span>
+              </div>
+              <div class="checkbox-lista" id="lista-inscricao">
+                <label><input type="checkbox" value="ABERTA" /> Abertas</label>
+                <label><input type="checkbox" value="RASCUNHO" /> Em breve</label>
+                <label><input type="checkbox" value="ENCERRADA" /> Encerradas</label>
+              </div>
+            </div>
+
+            <!-- Filtro: Instituição -->
+            <div class="filtro-grupo">
+              <div class="filtro-titulo">
+                <span>Instituição</span>
+                <hr />
+              </div>
+              <div class="input-busca">
+                <input
+                  type="text"
+                  id="busca-instituicao"
+                  placeholder="Busque por instituição..."
+                  data-target="lista-instituicao"
+                />
+                <span>🔍</span>
+              </div>
+              <div class="checkbox-lista" id="lista-instituicao"></div>
+
+            </div>
+          </aside>
+          <!-- Resultado + Cards -->
+
+          <section class="catalogo-resultados">
+            <div class="resultados-topo">
+              <p class="contador-cursos">
+                <strong>Carregando cursos...</strong>
+              </p>
+              <div class="ordenar-box">
+                <span>Ordenar por:</span>
+                <select id="select-ordenar">
+                  <option value="dataPublicacao,desc">Mais recentes</option>
+                  <option value="nome,asc">Ordem alfabética</option>
+                </select>
+              </div>
+            </div>
+            <div class="cursos-grid" id="cursos-grid"></div>
+            <div class="paginacao-wrapper" id="paginacao-cursos"></div>
+
+          </section>
+        </div>
+      </main>
+
+      <!-- Rodapé -->
+
+      <daena-footer></daena-footer>
+    </div>
+
+    <curso-detalhes-modal id="modal-detalhes-curso"></curso-detalhes-modal>
+
+    <script src="../components/header/header.js"></script>
+    <script src="../components/footer/footer.js"></script>
+    <script src="../components/curso-card/curso-card.js"></script>
+    <script src="../components/cursoDetalhesModal/cursoDetalhesModal.js" type="module"></script>
+    <script src="../js/catalogo_curso.js" type="module"></script>
+  </body>
+</html>

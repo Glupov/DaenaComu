@@ -1,0 +1,127 @@
+<!doctype html>
+<html class="no-js" lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DaenaComu - Completar Cadastro</title>
+
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link
+    href="https://googleapis.com/css2?family=Gasoek+One&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/completarPerfil.css" />
+
+
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../icon.png" />
+</head>
+
+<body>
+<div class="container">
+  <daena-header></daena-header>
+
+  <main>
+    <div class="caixaEtapas">
+      <div class="LabelsEtapas">
+        <div class="step-item active" id="step1Indicator">
+          <span class="step-num">1</span>
+          <span>Perfil</span>
+        </div>
+        <div class="step-item" id="step2Indicator">
+          <span class="step-num">2</span>
+          <span>Complemento</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="card-perfil">
+      <form id="formPerfil">
+
+        <!-- PASSO 1: DADOS BÁSICOS -->
+        <section class="step-panel active-step" id="step1">
+          <span class="step-tag">Passo 1 de 2</span>
+          <h2>Monte seu perfil</h2>
+          <p class="step-desc">Assim as pessoas da comunidade sabem quem você é. Você pode mudar tudo depois.</p>
+
+          <div class="foto-area">
+            <div class="avatar-circle" id="avatarPreview">
+              <span>👤</span>
+            </div>
+            <div class="foto-controls">
+              <span class="foto-label">Foto de perfil (opcional)</span>
+              <label for="fotoInput" class="btn-amarelo-sm">Adicionar foto</label>
+              <input type="file" id="fotoInput" accept="image/*" hidden />
+              <small>Sem foto, usamos a inicial do seu nome. Você pode adicionar depois.</small>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="inputBox">
+              <label for="nomeSocial">Nome de exibição*</label>
+              <input type="text" id="nomeSocial" name="nomeSocial" placeholder="Seu nome" required />
+            </div>
+
+            <div class="inputBox">
+              <label for="pronomes">Pronomes</label>
+              <input type="text" id="pronomes" name="pronomes" placeholder="Ex: ele/dele, ela/dela" />
+            </div>
+          </div>
+
+          <div class="inputBox">
+            <label for="nascimento">Data de nascimento*</label>
+            <input type="date" id="nascimento" name="nascimento" required />
+          </div>
+
+          <div class="actions-bar right">
+            <button type="button" class="btn-amarelo" id="btnContinuar">Continuar</button>
+          </div>
+        </section>
+
+        <section class="step-panel" id="step2">
+          <span class="step-tag">Passo 2 de 2</span>
+          <h2>Complete seu perfil</h2>
+          <p class="step-desc">Tudo aqui é opcional. Você pode preencher agora ou depois, direto no seu perfil.</p>
+
+          <div class="inputBox">
+            <label for="bio">Sobre você</label>
+            <textarea id="bio" name="bio" rows="5" maxlength="2000" placeholder="Conte um pouco sobre você"></textarea>
+            <small class="hint-right">Limite de caracteres de 2.000</small>
+          </div>
+
+          <div class="actions-bar between">
+            <button type="button" class="btn-claro" id="btnVoltar">Voltar</button>
+            <button type="submit" class="btn-amarelo">Concluir</button>
+          </div>
+        </section>
+
+      </form>
+
+      <section class="step-panel" id="stepSucesso">
+        <div class="check-badge">✓</div>
+        <h2>Tudo pronto!</h2>
+        <p class="step-desc">Seu perfil foi criado com sucesso.</p>
+
+        <div class="actions-bar between">
+          <button type="button" class="btn-claro" id="btnEditarPerfil">Editar perfil</button>
+          <a href="./comunidade.html" class="btn-amarelo">Ir para a comunidade</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <daena-footer></daena-footer>
+</div>
+
+<script src="../components/header/header.js"></script>
+<script src="../components/footer/footer.js"></script>
+<script src="../js/completarPerfil.js" type="module"></script>
+</body>
+</html>
